@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed, Cinzel } from "next/font/google";
 import "./globals.css";
+import { THEME_SCRIPT } from "@/lib/theme";
 
 // Type after Kiran's brand sheet: Roman capitals for headlines, a condensed sans for labels
 // and buttons, the same family at normal width for reading. All three are open-licence.
@@ -27,13 +28,25 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A101E",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#E0E7F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#0A101E" },
+  ],
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${cinzel.variable} ${barlow.variable} ${barlowCondensed.variable}`}>
+    <html
+      lang="en"
+      data-theme="dark"
+      suppressHydrationWarning
+      className={`${cinzel.variable} ${barlow.variable} ${barlowCondensed.variable}`}
+    >
+      <head>
+        {/* Sets light or dark before first paint, so the page never flashes the wrong theme. */}
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

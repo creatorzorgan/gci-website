@@ -34,7 +34,7 @@ function Heading({ n, title, intro }: { n: string; title: string; intro?: string
   return (
     <Reveal className="max-w-[52rem]">
       <h3 className="grid grid-cols-[2.25rem_1fr] font-display text-[clamp(1.3rem,2vw,1.75rem)] leading-[1.18] font-light text-titanium">
-        <span className="text-gold">{n}.</span>
+        <span className="text-gold-ink">{n}.</span>
         <span>{title}</span>
       </h3>
       {intro && (
@@ -65,7 +65,7 @@ function Card({
           <>
             <span className="flex items-center gap-2.5">
               {icon && <GoldIcon icon={icon} size={24} />}
-              <span className="label text-gold">{kicker}</span>
+              <span className="label text-gold-ink">{kicker}</span>
             </span>
             <h4 className="mt-2.5 font-display text-[1.15rem] leading-[1.2] font-light text-titanium xl:text-[1.25rem]">
               {title}
@@ -98,10 +98,10 @@ function Matrix() {
       {/* How every check point works, in four steps. */}
       <ol className="grid grid-cols-2 gap-px border border-hairline bg-hairline sm:grid-cols-4" aria-label="How a check point works">
         {FLOW.map((f, i) => (
-          <li key={f.label} className="flex items-center gap-3 bg-[rgb(21_30_47/0.92)] px-4 py-4">
+          <li key={f.label} className="island flex items-center gap-3 bg-[rgb(21_30_47/0.92)] px-4 py-4">
             <GoldIcon icon={f.icon} size={22} />
             <span className="text-[0.9375rem] leading-snug text-titanium">
-              <span className="label mr-1.5 text-gold">{i + 1}</span>
+              <span className="label mr-1.5 text-gold-ink">{i + 1}</span>
               {f.label}
             </span>
           </li>
@@ -124,7 +124,7 @@ function Matrix() {
             >
               <span className="flex w-full items-center justify-between">
                 <GoldIcon icon={CHECK_ICON[i]} size={22} />
-                <span className="label text-gold">0{r.n}</span>
+                <span className="label text-gold-ink">0{r.n}</span>
               </span>
               <span className="text-[0.9375rem] leading-snug text-titanium">{r.point}</span>
             </button>
@@ -145,11 +145,11 @@ function Matrix() {
         >
           <GoldIcon icon={CHECK_ICON[pick]} size={40} className="hidden sm:block" />
           <div>
-            <p className="label text-gold">{howCol}</p>
+            <p className="label text-gold-ink">{howCol}</p>
             <p className="mt-2 text-[1rem] leading-relaxed text-titanium">{row.mechanism}</p>
           </div>
           <div>
-            <p className="label text-gold">{stopsCol}</p>
+            <p className="label text-gold-ink">{stopsCol}</p>
             <p className="mt-2 text-[1rem] leading-relaxed text-titanium">{row.loophole}</p>
           </div>
         </motion.div>
@@ -172,7 +172,7 @@ export default function Restoration() {
       ref={ref}
       id="restoration"
       aria-label={restoration.title}
-      className="legible relative bg-[linear-gradient(180deg,rgb(10_16_30/0)_0%,rgb(10_16_30/0.82)_14%,rgb(10_16_30/0.88)_100%)] px-6 pt-[30vh] pb-28 sm:px-10 lg:px-16"
+      className="legible relative bg-[linear-gradient(180deg,rgb(var(--ground)/0)_0%,rgb(var(--ground)/0.82)_14%,rgb(var(--ground)/0.88)_100%)] px-6 pt-[30vh] pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[78rem]">
         <Reveal className="max-w-[54rem]">
@@ -222,7 +222,7 @@ export default function Restoration() {
                   <Expandable
                     summary={
                       <div className="flex items-start gap-4">
-                        <span aria-hidden className="font-display text-[2.4rem] leading-[0.9] font-light text-gold">
+                        <span aria-hidden className="font-display text-[2.4rem] leading-[0.9] font-light text-gold-ink">
                           {m.code}
                         </span>
                         <h4 className="font-display text-[1.15rem] leading-[1.2] font-light text-titanium xl:text-[1.25rem]">

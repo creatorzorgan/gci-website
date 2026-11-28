@@ -6,6 +6,7 @@ import { briefing, councils, entity, initiativeCount, statute } from "@/content/
 import { CHAPTERS, STATUTE_SHORT, chapterY, councilY, currentChapter, statuteY, type ChapterId } from "@/lib/nav";
 import { scrollToY, useUI } from "@/lib/store";
 import { GciSeal } from "./Logo";
+import { ThemeChooser } from "./ThemeToggle";
 
 /**
  * Left sidebar menu, after the client's mockup: the seal, the six chapters, the six
@@ -48,7 +49,7 @@ export default function Sidebar() {
         <>
           <motion.div
             key="menu-scrim"
-            className="fixed inset-0 z-40 bg-[rgb(10_16_30/0.6)]"
+            className="fixed inset-0 z-40 bg-[rgb(var(--ground)/0.6)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -65,7 +66,7 @@ export default function Sidebar() {
             transition={{ type: "spring", stiffness: 300, damping: 36, mass: 0.9 }}
           >
             <div className="flex items-center justify-between gap-4 border-b border-hairline px-5 py-4">
-              <p className="label text-gold">Section 8 · {entity.structure.replace("Section 8 ", "")}</p>
+              <p className="label text-gold-ink">Section 8 · {entity.structure.replace("Section 8 ", "")}</p>
               <button
                 ref={closeRef}
                 type="button"
@@ -98,7 +99,7 @@ export default function Sidebar() {
               {CHAPTERS.map((c) => (
                 <li key={c.id}>
                   <button type="button" onClick={() => go(() => chapterY(c.id))} className={link(here === c.id)}>
-                    <span className="label text-gold">{c.n}</span>
+                    <span className="label text-gold-ink">{c.n}</span>
                     <span className="text-[1rem]">{c.label}</span>
                   </button>
 
@@ -159,10 +160,12 @@ export default function Sidebar() {
               <button
                 type="button"
                 onClick={() => openBriefing()}
-                className="label chamfer mt-2.5 min-h-11 w-full bg-gold px-4 py-3 text-left font-medium text-obsidian transition-colors hover:bg-gold-light"
+                className="label chamfer mt-2.5 min-h-11 w-full bg-gold px-4 py-3 text-left font-medium text-ink transition-colors hover:bg-gold-light"
               >
                 {briefing.cta}
               </button>
+              <p className="label mt-5 mb-2 text-titanium-dim">Theme</p>
+              <ThemeChooser />
               <p className="label mt-4 text-[0.625rem] leading-relaxed">{entity.identityBar.join(" | ")}</p>
             </div>
           </motion.nav>

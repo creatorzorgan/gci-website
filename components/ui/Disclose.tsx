@@ -7,7 +7,7 @@ export function Toggle({ open }: { open?: boolean }) {
   return (
     <span
       aria-hidden
-      className="disclose-toggle relative inline-block h-3 w-3 shrink-0 text-gold before:absolute before:top-1/2 before:left-0 before:h-px before:w-3 before:-translate-y-1/2 before:bg-current after:absolute after:top-0 after:left-1/2 after:h-3 after:w-px after:-translate-x-1/2 after:bg-current after:transition-transform data-[open=true]:after:scale-y-0"
+      className="disclose-toggle relative inline-block h-3 w-3 shrink-0 text-gold-ink before:absolute before:top-1/2 before:left-0 before:h-px before:w-3 before:-translate-y-1/2 before:bg-current after:absolute after:top-0 after:left-1/2 after:h-3 after:w-px after:-translate-x-1/2 after:bg-current after:transition-transform data-[open=true]:after:scale-y-0"
       data-open={open}
     />
   );

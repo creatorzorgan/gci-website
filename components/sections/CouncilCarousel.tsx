@@ -54,7 +54,7 @@ export default function CouncilCarousel() {
             >
               <span className="flex w-full items-center justify-between">
                 <GoldIcon icon={COUNCIL_ICON[council.key]} size={28} />
-                <span aria-hidden className="font-display text-[1.6rem] leading-none text-gold">
+                <span aria-hidden className="font-display text-[1.6rem] leading-none text-gold-ink">
                   {council.numeral}
                 </span>
               </span>
@@ -83,7 +83,7 @@ export default function CouncilCarousel() {
           <div className="flex items-start gap-4">
             <GoldIcon icon={COUNCIL_ICON[c.key]} size={34} className="mt-1" />
             <div>
-              <p className="label text-gold">Council {c.numeral}</p>
+              <p className="label text-gold-ink">Council {c.numeral}</p>
               <h3 className="mt-1.5 font-display text-[1.4rem] leading-[1.15] text-titanium">{c.title}</h3>
               <p className="mt-2 text-[0.9375rem] leading-snug text-titanium-dim">{c.directorate}</p>
             </div>
@@ -91,7 +91,7 @@ export default function CouncilCarousel() {
 
           {c.divisions.map((d) => (
             <section key={d.code} id={`division-${d.code}`} className="mt-8">
-              <p className="label text-gold">Programme {d.code}</p>
+              <p className="label text-gold-ink">Programme {d.code}</p>
               <h4 className="mt-1 text-[1rem] leading-snug font-medium text-titanium">{d.title}</h4>
               <ol className="mt-3 border-t border-hairline">
                 {d.initiatives.map((item) => (
@@ -100,7 +100,7 @@ export default function CouncilCarousel() {
                       summaryClassName="py-3"
                       summary={
                         <p className="grid grid-cols-[2.25rem_1fr] items-baseline gap-x-1">
-                          <span className="label text-gold">{pad(item.n)}</span>
+                          <span className="label text-gold-ink">{pad(item.n)}</span>
                           <span className="text-[0.9375rem] leading-snug text-titanium">{item.name}</span>
                         </p>
                       }
@@ -118,7 +118,7 @@ export default function CouncilCarousel() {
             <button
               type="button"
               onClick={() => openBriefing(c.title)}
-              className="label chamfer min-h-12 bg-gold px-4 py-3 font-medium text-obsidian"
+              className="label chamfer min-h-12 bg-gold px-4 py-3 font-medium text-ink"
             >
               Partner with this council
             </button>

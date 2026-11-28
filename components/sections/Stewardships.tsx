@@ -18,7 +18,7 @@ export default function Stewardships() {
       ref={ref}
       id="stewardships"
       aria-label={stewardships.title}
-      className="legible relative bg-[rgb(10_16_30/0.88)] px-6 pt-24 pb-28 sm:px-10 lg:px-16"
+      className="legible relative bg-[rgb(var(--ground)/0.88)] px-6 pt-24 pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[78rem]">
         <Reveal className="max-w-[54rem]">
@@ -49,7 +49,7 @@ export default function Stewardships() {
                         <>
                           <span className="flex items-center gap-3">
                             <GoldIcon icon={PROMISE_ICON[i]} size={26} />
-                            <span className="label text-gold">Promise 0{s.n}</span>
+                            <span className="label text-gold-ink">Promise 0{s.n}</span>
                           </span>
                           <h3 className="mt-2.5 font-display text-[1.2rem] leading-[1.2] font-light text-titanium xl:text-[1.4rem]">
                             {s.title}

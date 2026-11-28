@@ -49,8 +49,8 @@ function Range({ c }: { c: (typeof councils)[number] }) {
 /** Part II's note on the Central Secretariat chartering further Working Groups. */
 function LivingMandate() {
   return (
-    <aside className="border-l border-gold/60 bg-[rgb(10_16_30/0.78)] py-3 pr-4 pl-4 backdrop-blur-md">
-      <p className="label text-gold">{councilsIntro.livingMandate.name}</p>
+    <aside className="border-l border-gold/60 bg-[rgb(var(--ground)/0.78)] py-3 pr-4 pl-4 backdrop-blur-md">
+      <p className="label text-gold-ink">{councilsIntro.livingMandate.name}</p>
       <p className="mt-2 text-[0.875rem] leading-relaxed text-titanium-dim [@media(max-height:820px)]:text-[0.8125rem] [@media(max-height:820px)]:leading-snug">
         {councilsIntro.livingMandate.body}
       </p>
@@ -106,7 +106,7 @@ function InitiativeList({ g }: { g: number }) {
                 dense ? "py-[0.24rem] [@media(max-height:820px)]:py-[0.12rem]" : "py-[0.45rem] [@media(max-height:820px)]:py-[0.22rem]"
               }`}
             >
-              <span className={`label ${open ? "text-gold" : "text-titanium"}`}>{pad(item.n)}</span>
+              <span className={`label ${open ? "text-gold-ink" : "text-titanium"}`}>{pad(item.n)}</span>
               <span
                 title={open ? undefined : item.name}
                 className={`min-w-0 ${dense ? "text-[0.8125rem]" : "text-[0.875rem]"} leading-snug transition-colors duration-200 ${
@@ -275,7 +275,7 @@ export default function Councils() {
                   className="panel group flex flex-col items-start p-4 text-left transition-colors hover:border-gold/60"
                 >
                   <span className="flex w-full items-center justify-between">
-                    <span className="label text-gold">Council {c.numeral}</span>
+                    <span className="label text-gold-ink">Council {c.numeral}</span>
                     <GoldIcon icon={COUNCIL_ICON[c.key]} size={22} />
                   </span>
                   <span className="mt-2 font-display text-[1.15rem] leading-[1.15] font-light text-titanium">
@@ -285,7 +285,7 @@ export default function Councils() {
                     <span className="rounded-full bg-gold/15 px-2 py-0.5 label text-[0.625rem] text-gold-ink">
                       <Range c={c} />
                     </span>
-                    <span aria-hidden className="text-gold transition-transform group-hover:translate-x-1">
+                    <span aria-hidden className="text-gold-ink transition-transform group-hover:translate-x-1">
                       →
                     </span>
                   </span>
@@ -339,7 +339,7 @@ export default function Councils() {
                 >
                   <p
                     aria-hidden
-                    className="font-display text-[clamp(4rem,7vw,6.5rem)] leading-[0.85] font-light text-gold"
+                    className="font-display text-[clamp(4rem,7vw,6.5rem)] leading-[0.85] font-light text-gold-ink"
                   >
                     {council.numeral}
                   </p>
@@ -361,7 +361,7 @@ export default function Councils() {
                   <button
                     type="button"
                     onClick={() => openBriefing(council.title)}
-                    className="label chamfer mt-6 min-h-11 bg-gold px-4 py-2.5 font-medium text-obsidian transition-colors hover:bg-gold-light"
+                    className="label chamfer mt-6 min-h-11 bg-gold px-4 py-2.5 font-medium text-ink transition-colors hover:bg-gold-light"
                   >
                     Partner with this council
                   </button>
@@ -394,7 +394,7 @@ export default function Councils() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.26 }}
                 >
-                  <p className="label mt-5 text-gold [@media(max-height:820px)]:mt-3">Programme {division.code}</p>
+                  <p className="label mt-5 text-gold-ink [@media(max-height:820px)]:mt-3">Programme {division.code}</p>
                   <h4 className="mt-1.5 mb-4 font-display text-[1.3rem] leading-[1.15] font-light text-titanium [@media(max-height:820px)]:mb-2 [@media(max-height:820px)]:text-[1.15rem]">
                     {division.title}
                   </h4>

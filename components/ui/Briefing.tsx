@@ -29,7 +29,7 @@ export default function Briefing() {
         <>
           <motion.div
             key="briefing-scrim"
-            className="fixed inset-0 z-[60] bg-[rgb(10_16_30/0.7)]"
+            className="fixed inset-0 z-[60] bg-[rgb(var(--ground)/0.7)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -151,7 +151,7 @@ function BriefingForm({ topic, close }: { topic: string | null; close: () => voi
               <div className="sm:col-span-2">
                 <button
                   type="submit"
-                  className="label chamfer flex h-12 w-full items-center justify-center bg-gold px-5 font-medium text-obsidian transition-colors hover:bg-gold-light"
+                  className="label chamfer flex h-12 w-full items-center justify-center bg-gold px-5 font-medium text-ink transition-colors hover:bg-gold-light"
                 >
                   {briefing.submit}
                 </button>

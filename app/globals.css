@@ -4,6 +4,7 @@
   /* Kiran's palette, sampled from his brand sheet (28 Nov 2026). Navy, brushed gold,
      platinum and steel only: no orange, no green. */
   --color-obsidian: #0a101e; /* Deep Navy: page, top bar */
+  --color-ink: #0a101e; /* text on gold fills, in both themes */
   --color-carbon: #151e2f; /* Card Navy: cards, modals */
   --color-graphite: #192134; /* Midnight Navy: raised panels */
   --color-blueprint: #1e3f65; /* Blueprint Blue: grids and glows only */
@@ -27,6 +28,58 @@
   --radius-sharp: 2px;
 }
 
+/* Theme. Dark is the brand default; light follows the visitor's device or their own choice
+   (set on <html data-theme> before first paint, see app/layout.tsx). Light mode uses his
+   palette on platinum: navy text, blueprint-blue accents, gold kept for fills, lines and icons
+   (gold text on platinum is unreadable). Cards stay navy islands in both themes. */
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
+
+:root {
+  --ground: 10 16 30; /* page colour as RGB channels, for translucent overlays */
+  --halo: 10 16 30; /* text halo over the 3D */
+}
+
+:root[data-theme="light"] {
+  --ground: 224 231 241;
+  --halo: 224 231 241;
+  --color-obsidian: #e0e7f1;
+  --color-carbon: #f2f5f9;
+  --color-graphite: #d5dde9;
+  --color-hairline: rgb(10 16 30 / 0.12);
+  --color-hairline-strong: rgb(10 16 30 / 0.24);
+  --color-titanium: #0a101e;
+  --color-titanium-dim: #2e3a50;
+  --color-steel: #4a5870;
+  --color-steel-deep: #5a6980;
+  --color-gold: #b18c36;
+  --color-gold-light: #c9a54a;
+  --color-gold-ink: #1e3f65;
+  --color-gold-bright: #1e3f65;
+  color-scheme: light;
+}
+
+/* Navy islands: cards keep the dark palette inside, in light mode too. */
+:root[data-theme="light"] .panel,
+:root[data-theme="light"] .island {
+  --ground: 10 16 30;
+  --halo: 10 16 30;
+  --color-obsidian: #0a101e;
+  --color-carbon: #151e2f;
+  --color-graphite: #192134;
+  --color-hairline: rgb(224 231 241 / 0.1);
+  --color-hairline-strong: rgb(224 231 241 / 0.2);
+  --color-titanium: #e0e7f1;
+  --color-titanium-dim: #aab5c6;
+  --color-steel: #8593a8;
+  --color-gold: #c9a54a;
+  --color-gold-light: #e6cc80;
+  --color-gold-ink: #d8bc66;
+  --color-gold-bright: #d8bc66;
+  color: var(--color-titanium);
+  /* Solid navy behind the text already; a halo computed for the platinum page would blur it. */
+  text-shadow: none;
+}
+
 @property --beam-angle {
   syntax: "<angle>";
   inherits: false;
@@ -36,6 +89,10 @@
 html {
   background: var(--color-obsidian);
   color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
 }
 
 body {
@@ -72,7 +129,7 @@ body {
 
 /* Fine blueprint grid with one gold rule, after the footer pattern in Kiran's mockup. */
 .blueprint {
-  background-color: rgb(21 30 47 / 0.55);
+  background-color: rgb(var(--ground) / 0.55);
   background-image:
     linear-gradient(90deg, transparent calc(70% - 0.5px), rgb(201 165 74 / 0.45) 70%, transparent calc(70% + 0.5px)),
     linear-gradient(rgb(30 63 101 / 0.35) 1px, transparent 1px),
@@ -208,9 +265,9 @@ details[open] > summary .disclose-toggle::after {
    particles pass behind them. Inherited, so one class on a stage covers all of its text. */
 .legible {
   text-shadow:
-    0 0 1px rgb(10 16 30 / 0.95),
-    0 0 6px rgb(10 16 30 / 0.85),
-    0 0 16px rgb(10 16 30 / 0.6);
+    0 0 1px rgb(var(--halo) / 0.95),
+    0 0 6px rgb(var(--halo) / 0.85),
+    0 0 16px rgb(var(--halo) / 0.6);
 }
 /* Navy text on gold fills needs no halo. */
 .legible .bg-gold,
@@ -230,5 +287,5 @@ details[open] > summary .disclose-toggle::after {
   inset: -3rem -4rem;
   z-index: -1;
   pointer-events: none;
-  background: radial-gradient(farthest-side, rgb(10 16 30 / 0.88) 66%, rgb(10 16 30 / 0) 100%);
+  background: radial-gradient(farthest-side, rgb(var(--ground) / 0.88) 66%, rgb(var(--ground) / 0) 100%);
 }

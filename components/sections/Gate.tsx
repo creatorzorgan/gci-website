@@ -67,7 +67,7 @@ export default function Gate() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="gate-title"
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[rgb(10_16_30/0.74)] px-4 py-10 [@media(max-height:720px)]:py-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[rgb(var(--ground)/0.74)] px-4 py-10 [@media(max-height:720px)]:py-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.9, ease: [0.4, 0, 0.2, 1] } }}
@@ -93,10 +93,10 @@ export default function Gate() {
               id="gate-title"
               className="mt-7 font-classical text-[clamp(1.4rem,4.2vw,2.1rem)] leading-[1.12] font-medium tracking-[0.02em] text-titanium uppercase [@media(max-height:720px)]:mt-4 [@media(max-height:720px)]:text-[1.3rem]"
             >
-              Institutional Access <span className="block text-gold">Acknowledgment</span>
+              Institutional Access <span className="block text-gold-ink">Acknowledgment</span>
             </h1>
             <p className="label mt-4 text-titanium-dim">
-              {entity.name} <span className="mx-1.5 text-gold">/</span> {entity.structure}
+              {entity.name} <span className="mx-1.5 text-gold-ink">/</span> {entity.structure}
             </p>
 
             <p className="mt-6 border-t border-hairline pt-5 text-[0.9375rem] leading-[1.7] text-titanium [@media(max-height:720px)]:mt-4 [@media(max-height:720px)]:pt-4 [@media(max-height:720px)]:text-[0.84rem] [@media(max-height:720px)]:leading-[1.55]">
@@ -128,8 +128,8 @@ export default function Gate() {
                 className="absolute inset-y-0 left-0 w-full origin-left bg-obsidian/25"
                 style={{ transform: `scaleX(${hold})` }}
               />
-              <span className="label relative font-medium text-obsidian">Press and hold to acknowledge</span>
-              <span aria-hidden className="label relative text-obsidian/70">
+              <span className="label relative font-medium text-ink">Press and hold to acknowledge</span>
+              <span aria-hidden className="label relative text-ink/70">
                 {Math.round(hold * 100)
                   .toString()
                   .padStart(3, "0")}

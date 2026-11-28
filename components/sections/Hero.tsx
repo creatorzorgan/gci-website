@@ -53,7 +53,7 @@ export default function Hero() {
         <motion.div
           aria-hidden
           style={{ opacity: exitOpacity }}
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-[linear-gradient(0deg,rgb(10_16_30/0.94)_0%,rgb(10_16_30/0.82)_55%,rgb(10_16_30/0)_100%)] lg:hidden"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-[linear-gradient(0deg,rgb(var(--ground)/0.94)_0%,rgb(var(--ground)/0.82)_55%,rgb(var(--ground)/0)_100%)] lg:hidden"
         />
         <Fit anchor="end">
         <motion.div style={{ opacity: exitOpacity, y: exitY }} className="scrim relative max-w-[60rem]">
@@ -98,7 +98,7 @@ export default function Hero() {
               <button
                 type="button"
                 onClick={() => openBriefing()}
-                className="label chamfer min-h-12 bg-gold px-4 py-3 font-medium text-obsidian transition-colors hover:bg-gold-light sm:px-5"
+                className="label chamfer min-h-12 bg-gold px-4 py-3 font-medium text-ink transition-colors hover:bg-gold-light sm:px-5"
               >
                 {briefing.cta}
               </button>
@@ -113,7 +113,7 @@ export default function Hero() {
             </div>
 
             <p className="label mt-6 text-titanium-dim max-lg:[@media(max-height:720px)]:mt-3">
-              {entity.name} <span className="mx-2 text-gold">/</span> {entity.plainStructure}
+              {entity.name} <span className="mx-2 text-gold-ink">/</span> {entity.plainStructure}
             </p>
 
             <div className="mt-9 hidden border-t border-hairline pt-4 sm:block max-lg:[@media(max-height:720px)]:mt-4 max-lg:[@media(max-height:720px)]:pt-3">

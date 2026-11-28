@@ -27,7 +27,7 @@ export default function Legal() {
       ref={ref}
       id="legal"
       aria-label={statute.title}
-      className="legible relative bg-[linear-gradient(180deg,rgb(10_16_30/0)_0%,rgb(10_16_30/0.9)_18%,rgb(10_16_30/0.96)_100%)] px-6 pt-[38vh] pb-28 sm:px-10 lg:px-16"
+      className="legible relative bg-[linear-gradient(180deg,rgb(var(--ground)/0)_0%,rgb(var(--ground)/0.9)_18%,rgb(var(--ground)/0.96)_100%)] px-6 pt-[38vh] pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[60rem]">
         <p className="label bullet text-titanium-dim">06 / Rules & governance</p>
@@ -68,7 +68,7 @@ export default function Legal() {
                   onClick={() => jump(s.n)}
                   className="grid grid-cols-[1.75rem_1fr] text-left text-[0.875rem] leading-snug text-titanium-dim transition-colors hover:text-gold-bright"
                 >
-                  <span className="label pt-0.5 text-gold">{s.n}</span>
+                  <span className="label pt-0.5 text-gold-ink">{s.n}</span>
                   <span>{STATUTE_SHORT[Number(s.n) - 1] ?? s.title}</span>
                 </button>
               </li>
@@ -86,7 +86,7 @@ export default function Legal() {
               summary={
                 <>
                   <h3 className="grid grid-cols-[2.25rem_1fr] font-display text-[1.25rem] leading-[1.22] font-light text-titanium sm:text-[1.4rem]">
-                    <span className="text-gold">{s.n}.</span>
+                    <span className="text-gold-ink">{s.n}.</span>
                     <span>{s.title}</span>
                   </h3>
                   <p className="mt-2 pl-[2.25rem] text-[0.9375rem] leading-relaxed text-titanium-dim">
@@ -102,7 +102,7 @@ export default function Legal() {
                     key={c.n}
                     className="grid gap-x-6 gap-y-1.5 border-t border-hairline py-4 sm:grid-cols-[2.5rem_13rem_1fr]"
                   >
-                    <span className="label pt-0.5 text-gold">{c.n}</span>
+                    <span className="label pt-0.5 text-gold-ink">{c.n}</span>
                     <p className="text-[0.9375rem] leading-snug font-medium text-titanium">{c.title}</p>
                     <p className="text-[0.875rem] leading-[1.7] text-titanium-dim sm:text-[0.9375rem]">
                       {c.body}
@@ -122,13 +122,22 @@ export default function Legal() {
             alt="Global Confederation of Industries (GCI), India"
             width={798}
             height={160}
-            className="mb-8 h-auto w-full max-w-[22rem]"
+            className="mb-8 h-auto w-full max-w-[22rem] light:hidden"
+          />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/gci-lockup-light.svg"
+            alt=""
+            aria-hidden
+            width={798}
+            height={160}
+            className="mb-8 hidden h-auto w-full max-w-[22rem] light:block"
           />
           <p className="label text-titanium">{portal.footer.title}</p>
-          <p className="mt-3 text-[0.8125rem] leading-[1.75] text-steel">{portal.footer.body}</p>
+          <p className="mt-3 text-[0.8125rem] leading-[1.75] text-titanium-dim">{portal.footer.body}</p>
           <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-hairline pt-5">
-            <p className="label">{entity.identityBar.join(" | ")}</p>
-            <p className="label">{entity.classification}</p>
+            <p className="label text-titanium-dim">{entity.identityBar.join(" | ")}</p>
+            <p className="label text-titanium-dim">{entity.classification}</p>
           </div>
         </footer>
       </div>

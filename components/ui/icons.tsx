@@ -62,5 +62,5 @@ export const FLOW_ICON = { sensor: Gauge, verified: BadgeCheck, gate: Landmark, 
 
 /** Gold line icon at a consistent weight. */
 export function GoldIcon({ icon: Icon, size = 22, className = "" }: { icon: LucideIcon; size?: number; className?: string }) {
-  return <Icon aria-hidden size={size} strokeWidth={1.4} className={`shrink-0 text-gold-ink ${className}`} />;
+  return <Icon aria-hidden size={size} strokeWidth={1.4} className={`shrink-0 text-gold ${className}`} />;
 }

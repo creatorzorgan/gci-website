@@ -58,7 +58,7 @@ function Purposes() {
       <p className="label mt-0 lg:mt-9">{vision.purposeIntro}</p>
       <ol className="mt-3 grid max-w-[76rem] gap-px border border-hairline bg-hairline lg:grid-cols-3">
         {vision.purposes.map((purpose, i) => (
-          <li key={purpose.name} className="bg-[rgb(21_30_47/0.82)] px-4 py-3 sm:p-5 xl:p-6 max-lg:[@media(max-height:720px)]:py-2.5">
+          <li key={purpose.name} className="island bg-[rgb(21_30_47/0.82)] px-4 py-3 sm:p-5 xl:p-6 max-lg:[@media(max-height:720px)]:py-2.5">
             <button
               type="button"
               aria-expanded={open === i}
@@ -67,7 +67,7 @@ function Purposes() {
             >
               <span className="flex items-center gap-2.5">
                 <GoldIcon icon={JOB_ICON[i]} size={22} className="sm:h-7 sm:w-7" />
-                <span className="label text-gold">0{i + 1}</span>
+                <span className="label text-gold-ink">0{i + 1}</span>
               </span>
               <span className="mt-1.5 block font-display text-[1.125rem] leading-tight font-light text-titanium sm:mt-3 sm:text-[1.45rem] max-lg:[@media(max-height:720px)]:mt-1 max-lg:[@media(max-height:720px)]:text-[1.0625rem]">
                 {purpose.name}
@@ -157,7 +157,7 @@ export default function Thesis() {
             <div aria-hidden className="hidden lg:block" />
 
             <motion.div style={{ x: rightX }} className="panel p-4 sm:p-6 lg:p-7">
-              <p className="label text-gold">{vision.contrast.gci.label}</p>
+              <p className="label text-gold-ink">{vision.contrast.gci.label}</p>
               <ul className="mt-3 space-y-1 sm:mt-4 sm:space-y-2.5">
                 {vision.contrast.gci.lines.map((line, i) => (
                   <li key={line} className="flex items-center gap-3 text-[0.9375rem] leading-snug text-titanium sm:text-[1rem]">
@@ -175,7 +175,7 @@ export default function Thesis() {
         <motion.div
           aria-hidden
           style={{ opacity: veil, backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}
-          className="absolute inset-0 bg-[rgb(10_16_30/0.5)]"
+          className="absolute inset-0 bg-[rgb(var(--ground)/0.5)]"
         />
         <motion.div
           style={{ opacity: beatC }}

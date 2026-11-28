@@ -1,5 +1,6 @@
 import type Lenis from "lenis";
 import { create } from "zustand";
+import type { Theme, ThemeChoice } from "./theme";
 import { councils, divisionCount, divisions, firstDivision } from "@/content/briefing";
 
 export type SectionId = "hero" | "thesis" | "councils" | "restoration" | "stewardships" | "legal";
@@ -118,6 +119,10 @@ type UIState = {
   /** Council shown in the phone and tablet carousel (below 1280 px). */
   stackedCouncil: number;
   setStackedCouncil: (k: number) => void;
+  /** Colour theme in use, and what the visitor chose ("auto" follows the device). */
+  theme: Theme;
+  themeChoice: ThemeChoice;
+  setTheme: (theme: Theme, themeChoice: ThemeChoice) => void;
   /** Left sidebar menu. */
   menuOpen: boolean;
   setMenuOpen: (v: boolean) => void;
@@ -149,6 +154,9 @@ export const useUI = create<UIState>((set) => ({
   briefingTopic: null,
   openBriefing: (topic = null) => set({ briefingOpen: true, briefingTopic: topic, menuOpen: false, drawerOpen: false }),
   closeBriefing: () => set({ briefingOpen: false }),
+  theme: "dark",
+  themeChoice: "auto",
+  setTheme: (theme, themeChoice) => set({ theme, themeChoice }),
   stackedCouncil: 0,
   setStackedCouncil: (stackedCouncil) => set({ stackedCouncil }),
   menuOpen: false,

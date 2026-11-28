@@ -16,6 +16,7 @@ import {
   useUI,
 } from "@/lib/store";
 import { GciShield } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { Scramble } from "./text";
 
 type Stop = {
@@ -133,7 +134,7 @@ export default function Chrome() {
         <span className="absolute -right-px -bottom-px h-2.5 w-2.5 border-r border-b border-gold/70" />
       </div>
 
-      <header className="fixed inset-x-3 top-3 z-30 flex h-14 items-center justify-between gap-4 border-b border-hairline bg-[rgb(10_16_30/0.96)] px-4 sm:px-6">
+      <header className="fixed inset-x-3 top-3 z-30 flex h-14 items-center justify-between gap-4 border-b border-hairline bg-[rgb(var(--ground)/0.96)] px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <button
           type="button"
@@ -162,7 +163,7 @@ export default function Chrome() {
           <span className="label hidden min-w-0 truncate text-steel md:inline">
             {entity.identityBar.map((part, i) => (
               <span key={part} className={IDENTITY_SHOW[i]}>
-                {i > 0 && <span className="mx-2.5 text-gold/70">|</span>}
+                {i > 0 && <span className="mx-2.5 text-gold-ink/70">|</span>}
                 {part}
               </span>
             ))}
@@ -170,6 +171,7 @@ export default function Chrome() {
         </a>
         </div>
         <div className="flex shrink-0 items-center gap-2.5">
+          <ThemeToggle />
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
@@ -183,7 +185,7 @@ export default function Chrome() {
           <button
             type="button"
             onClick={() => openBriefing()}
-            className="label chamfer hidden min-h-11 bg-gold px-4 py-2.5 font-medium text-obsidian transition-colors hover:bg-gold-light md:block"
+            className="label chamfer hidden min-h-11 bg-gold px-4 py-2.5 font-medium text-ink transition-colors hover:bg-gold-light md:block"
           >
             {briefing.cta}
           </button>
@@ -192,13 +194,13 @@ export default function Chrome() {
 
       <nav
         aria-label="Briefing chapters"
-        className="fixed inset-x-3 bottom-3 z-30 grid h-14 grid-cols-[1fr_auto] items-center gap-3 border-t border-hairline bg-[rgb(10_16_30/0.96)] px-3 sm:px-6 md:grid-cols-[1fr_auto_1fr]"
+        className="fixed inset-x-3 bottom-3 z-30 grid h-14 grid-cols-[1fr_auto] items-center gap-3 border-t border-hairline bg-[rgb(var(--ground)/0.96)] px-3 sm:px-6 md:grid-cols-[1fr_auto_1fr]"
       >
         {/* Phones: the briefing request lives here, always one thumb away. */}
         <button
           type="button"
           onClick={() => openBriefing()}
-          className="label chamfer min-h-10 justify-self-start bg-gold px-3.5 py-2.5 font-medium text-obsidian md:hidden"
+          className="label chamfer min-h-10 justify-self-start bg-gold px-3.5 py-2.5 font-medium text-ink md:hidden"
         >
           {briefing.cta}
         </button>

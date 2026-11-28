@@ -12,7 +12,7 @@ export default function Closing() {
   return (
     <section
       aria-label="Work with GCI"
-      className="legible relative bg-[rgb(10_16_30/0.9)] px-6 py-24 sm:px-10 lg:px-16"
+      className="legible relative bg-[rgb(var(--ground)/0.9)] px-6 py-24 sm:px-10 lg:px-16"
     >
       <Reveal className="blueprint mx-auto max-w-[60rem] border border-gold/40 px-6 py-12 text-center sm:px-12 sm:py-16">
         <p className="label text-gold-ink">Next step</p>
@@ -27,7 +27,7 @@ export default function Closing() {
           <button
             type="button"
             onClick={() => openBriefing()}
-            className="label chamfer min-h-12 bg-gold px-6 py-3 font-medium text-obsidian transition-colors hover:bg-gold-light"
+            className="label chamfer min-h-12 bg-gold px-6 py-3 font-medium text-ink transition-colors hover:bg-gold-light"
           >
             {briefing.cta}
           </button>

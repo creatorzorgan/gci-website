@@ -55,7 +55,7 @@ export default function IndexDrawer() {
         <>
           <motion.div
             key="scrim"
-            className="fixed inset-0 z-40 bg-[rgb(10_16_30/0.6)]"
+            className="fixed inset-0 z-40 bg-[rgb(var(--ground)/0.6)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -109,7 +109,7 @@ export default function IndexDrawer() {
                   type="button"
                   aria-pressed={only === null}
                   onClick={() => setOnly(null)}
-                  className={`label min-h-10 shrink-0 rounded-full border px-3.5 ${only === null ? "border-gold bg-gold text-obsidian" : "border-hairline-strong text-titanium-dim"}`}
+                  className={`label min-h-10 shrink-0 rounded-full border px-3.5 ${only === null ? "border-gold bg-gold text-ink" : "border-hairline-strong text-titanium-dim"}`}
                 >
                   All councils
                 </button>
@@ -139,7 +139,7 @@ export default function IndexDrawer() {
               )}
               {councils.map((council, k) => shown[k].flat().length === 0 ? null : (
                 <section key={council.key} aria-label={`Council ${council.numeral}`} className="pt-12">
-                  <p className="label flex items-center gap-2.5 text-gold">
+                  <p className="label flex items-center gap-2.5 text-gold-ink">
                     <GoldIcon icon={COUNCIL_ICON[council.key]} size={18} />
                     Council {council.numeral}
                   </p>
@@ -154,7 +154,7 @@ export default function IndexDrawer() {
                     <div key={d.code} className="mt-8">
                       <div className="flex items-end justify-between gap-6 border-b border-hairline-strong pb-2.5">
                         <div>
-                          <p className="label text-gold">Programme {d.code}</p>
+                          <p className="label text-gold-ink">Programme {d.code}</p>
                           <h3 className="mt-1 text-[1rem] leading-snug font-medium text-titanium">
                             {d.title}
                           </h3>
@@ -177,7 +177,7 @@ export default function IndexDrawer() {
                                   <h4 className="font-display text-[1.2rem] leading-[1.18] font-light text-titanium">
                                     {item.name}
                                   </h4>
-                                  <span className="label shrink-0 text-gold">/{pad(item.n)}</span>
+                                  <span className="label shrink-0 text-gold-ink">/{pad(item.n)}</span>
                                 </div>
                               }
                             >

@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { useUI } from "@/lib/store";
 
 const GOLD = "#D8BC66";
+const TEXT_LIGHT = "#0A101E";
+const ACCENT_LIGHT = "#1E3F65";
 
 function Char({
   ch,
@@ -52,6 +54,10 @@ export function TypeOn({
   /** Colour of the newest letter while typing. */
   cursor?: string;
 }) {
+  // Light theme: navy text, blueprint-blue accent (gold text cannot be read on platinum).
+  const light = useUI((s) => s.theme === "light");
+  const ink = light ? (color === GOLD ? ACCENT_LIGHT : TEXT_LIGHT) : color;
+  const caret = light ? ACCENT_LIGHT : cursor;
   const words = useMemo(() => text.split(" "), [text]);
   const total = text.length;
   const step = (to - from) / total;
@@ -71,8 +77,8 @@ export function TypeOn({
                 progress={progress}
                 start={from + (index + c) * step}
                 step={step}
-                color={color}
-                cursor={cursor}
+                color={ink}
+                cursor={caret}
               />
             ))}
             {w < words.length - 1 ? " " : ""}

@@ -33,6 +33,7 @@ function Lattice({ count }: { count: number }) {
   const group = useRef<THREE.Group>(null);
   const gl = useThree((s) => s.gl);
   const camera = useThree((s) => s.camera);
+  const themeRef = useRef<string>("");
 
   const geometry = useMemo(() => buildLatticeGeometry(count), [count]);
   const threadGeometry = useMemo(() => buildThreadGeometry(Math.round(count / 28)), [count]);
@@ -61,6 +62,7 @@ function Lattice({ count }: { count: number }) {
           uRot: { value: 0 },
           uFrom: { value: 0 },
           uTo: { value: 0 },
+          uLight: { value: 0 },
         },
       }),
     [],
@@ -81,6 +83,7 @@ function Lattice({ count }: { count: number }) {
           uPixelRatio: { value: 1 },
           uBright: { value: 0 },
           uSpread: { value: 0 },
+          uLight: { value: 0 },
         },
       }),
     [],
@@ -122,7 +125,7 @@ function Lattice({ count }: { count: number }) {
         depthWrite: false,
         depthTest: false,
         blending: THREE.AdditiveBlending,
-        uniforms: { uOpacity: { value: 0 }, uTime: { value: 0 } },
+        uniforms: { uOpacity: { value: 0 }, uTime: { value: 0 }, uLight: { value: 0 } },
       }),
     [],
   );
@@ -164,6 +167,23 @@ function Lattice({ count }: { count: number }) {
     s.oy = damp(s.oy, directive.offsetY, 3.2, dt);
     s.px = damp(s.px, frame.pointerX, 3, dt);
     s.py = damp(s.py, frame.pointerY, 3, dt);
+
+    // Theme: additive glow on navy, normal drawing on platinum.
+    const light = ui.theme === "light";
+    if (themeRef.current !== ui.theme) {
+      themeRef.current = ui.theme;
+      const blend = light ? THREE.NormalBlending : THREE.AdditiveBlending;
+      for (const m of [material, threadMaterial, ringMaterial, outerMaterial, innerMaterial]) {
+        m.blending = blend;
+        m.needsUpdate = true;
+      }
+      material.uniforms.uLight.value = light ? 1 : 0;
+      threadMaterial.uniforms.uLight.value = light ? 1 : 0;
+      ringMaterial.uniforms.uLight.value = light ? 1 : 0;
+      outerMaterial.color.set(light ? "#B18C36" : "#C9A54A");
+      innerMaterial.color.set(light ? "#192134" : "#E6CC80");
+      gl.setClearColor(light ? "#E0E7F1" : "#0A101E", 1);
+    }
 
     const calm = ui.reducedMotion ? 1 : 0;
     s.rot += dt * (0.07 + directive.flow * 0.42) * (1 - calm);
@@ -279,6 +299,7 @@ function Lattice({ count }: { count: number }) {
 
 export default function Scene() {
   const tier = useUI((s) => s.tier);
+  const light = useUI((s) => s.theme === "light");
   const config = TIERS[tier];
   const [dpr, setDpr] = useState(config.dpr);
 
@@ -296,7 +317,8 @@ export default function Scene() {
         onFallback={() => setDpr(1)}
       />
       <Lattice count={config.particles} />
-      {config.post && (
+      {/* Glow and vignette suit the navy night; on platinum they would wash the page out. */}
+      {config.post && !light && (
         <EffectComposer multisampling={0}>
           <Bloom intensity={0.55} luminanceThreshold={0.18} luminanceSmoothing={0.6} mipmapBlur />
           <Noise opacity={0.035} />

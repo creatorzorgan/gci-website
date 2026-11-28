@@ -111,6 +111,7 @@ export const latticeVertex = /* glsl */ `
 `;
 
 export const pointFragment = /* glsl */ `
+  uniform float uLight;
   varying float vAlpha;
   varying vec3 vColor;
 
@@ -118,7 +119,15 @@ export const pointFragment = /* glsl */ `
     float d = length(gl_PointCoord - 0.5);
     float a = smoothstep(0.5, 0.0, d);
     a *= a;
-    gl_FragColor = vec4(vColor, a * vAlpha);
+    vec3 c = vColor;
+    if (uLight > 0.5) {
+      // Light theme: drawn normally on platinum, so glowing gold and platinum become
+      // deep gold and navy points (his palette), a little firmer so they read.
+      float sat = max(max(c.r, c.g), c.b) - min(min(c.r, c.g), c.b);
+      c = mix(vec3(0.098, 0.129, 0.204), vec3(0.694, 0.549, 0.212), smoothstep(0.12, 0.3, sat));
+      a = smoothstep(0.5, 0.15, d);
+    }
+    gl_FragColor = vec4(c, a * vAlpha);
   }
 `;
 
@@ -165,6 +174,7 @@ export const ringVertex = /* glsl */ `
 `;
 
 export const ringFragment = /* glsl */ `
+  uniform float uLight;
   uniform float uOpacity;
   uniform float uTime;
   varying vec2 vUv;
@@ -176,6 +186,7 @@ export const ringFragment = /* glsl */ `
     float corona = smoothstep(1.0, 0.42, d) * step(0.42, d) * 0.08;
     float shimmer = 0.92 + 0.08 * sin(uTime * 1.3 + atan(vUv.y - 0.5, vUv.x - 0.5) * 6.0);
     vec3 color = mix(vec3(0.88, 0.70, 0.36), vec3(1.0, 0.94, 0.82), ring);
+    if (uLight > 0.5) color = vec3(0.694, 0.549, 0.212);
     gl_FragColor = vec4(color, (ring + halo + corona) * shimmer * uOpacity);
   }
 `;

@@ -17,6 +17,7 @@ import Thesis from "./sections/Thesis";
 import Callouts, { GalaxyLabels } from "./ui/Callouts";
 import Chrome from "./ui/Chrome";
 import Briefing from "./ui/Briefing";
+import { ThemeSync } from "./ui/ThemeToggle";
 import IndexDrawer from "./ui/IndexDrawer";
 import Sidebar from "./ui/Sidebar";
 
@@ -42,7 +43,7 @@ class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolea
           className="h-full w-full"
           style={{
             background:
-              "radial-gradient(60% 50% at 50% 45%, rgb(30 63 101 / 0.4), transparent 70%), #0A101E",
+              "radial-gradient(60% 50% at 50% 45%, rgb(30 63 101 / 0.4), transparent 70%), var(--color-obsidian)",
           }}
         />
       );
@@ -103,6 +104,7 @@ export default function Experience() {
 
         <IndexDrawer />
         <Briefing />
+        <ThemeSync />
         <Sidebar />
       </SmoothScroll>
     </MotionConfig>
