@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Internal brand book and logo sources (repo is public)
+/brand-book/
+/public/_draft/

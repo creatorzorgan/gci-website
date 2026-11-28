@@ -46,7 +46,7 @@ await sleep(9000);
 const shots = MOBILE ? [
   ["m1-hero", "window.scrollTo(0,0)"],
   ["m2-councils", "(()=>{const s=document.getElementById('councils');window.scrollTo(0,s.offsetTop+innerHeight*0.62)})()"],
-  ["m3-stewardship", "(()=>{const s=document.getElementById('risk');window.scrollTo(0,s.offsetTop+40)})()"],
+  ["m3-stewardship", "(()=>{const s=document.getElementById('risk')||document.getElementById('stewardships')||document.getElementById('restoration');window.scrollTo(0,s.offsetTop+40)})()"],
 ] : [
   ["01-hero-galaxy", "window.scrollTo(0,0)"],
   ["02-six-arms", "window.scrollTo(0, innerHeight*0.92)"],

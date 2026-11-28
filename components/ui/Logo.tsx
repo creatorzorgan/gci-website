@@ -27,9 +27,9 @@ function Lobes({ stroke, width }: { stroke: string; width: number }) {
 
 export function GciMark({
   size = 28,
-  lobe = "#D4AF37",
-  disc = "#C9CED6",
-  core = "#D4AF37",
+  lobe = "#D8BC66",
+  disc = "#E0E7F1",
+  core = "#D8BC66",
   className,
 }: {
   size?: number;
@@ -81,26 +81,28 @@ export function GciMark({
 }
 
 /**
- * The GCI shield (compact mark) and seal, from brand/tools/build_seal.py.
- * Served as static SVG files in public/brand.
+ * The GCI emblem (yalis, flame arch, kalasams, lotus medallion, kolam plinth) and its compact
+ * mark, the lotus medallion. Gold on transparent, from the internal brand book.
  */
+const EMBLEM_RATIO = 1707 / 1612;
+
 export function GciShield({ size = 30, className = "" }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img
-      src="/brand/gci-shield.svg"
-      alt=""
-      aria-hidden
-      width={Math.round((size * 200) / 226)}
-      height={size}
-      className={className}
-    />
+    <img src="/brand/gci-medallion.webp" alt="" aria-hidden width={size} height={size} className={className} />
   );
 }
 
 export function GciSeal({ size = 64, className = "" }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/brand/gci-seal.svg" alt="" aria-hidden width={size} height={size} className={className} />
+    <img
+      src="/brand/gci-emblem.webp"
+      alt=""
+      aria-hidden
+      width={size}
+      height={Math.round(size * EMBLEM_RATIO)}
+      className={`h-auto ${className}`}
+    />
   );
 }

@@ -4,7 +4,7 @@ import { motion, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { useUI } from "@/lib/store";
 
-const GOLD = "#e6c55c";
+const GOLD = "#D8BC66";
 
 function Char({
   ch,
@@ -40,7 +40,7 @@ export function TypeOn({
   from,
   to,
   className,
-  color = "#e2e8f0",
+  color = "#E0E7F1",
   cursor = GOLD,
 }: {
   text: string;

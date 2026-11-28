@@ -68,7 +68,7 @@ function Matrix() {
   const [pointCol, mechCol, loopCol] = matrix.columns;
   return (
     <Reveal className="mt-8">
-      <table className="hidden w-full border-collapse bg-[rgb(7_11_20/0.72)] text-left backdrop-blur-sm md:table">
+      <table className="hidden w-full border-collapse bg-[rgb(10_16_30/0.72)] text-left backdrop-blur-sm md:table">
         <caption className="sr-only">{matrix.title}</caption>
         <thead>
           <tr className="border-b border-gold/50">
@@ -127,7 +127,7 @@ export default function Restoration() {
       ref={ref}
       id="restoration"
       aria-label={restoration.title}
-      className="relative bg-[linear-gradient(180deg,rgb(7_11_20/0)_0%,rgb(7_11_20/0.55)_14%,rgb(7_11_20/0.7)_100%)] px-6 pt-[30vh] pb-28 sm:px-10 lg:px-16"
+      className="relative bg-[linear-gradient(180deg,rgb(10_16_30/0)_0%,rgb(10_16_30/0.55)_14%,rgb(10_16_30/0.7)_100%)] px-6 pt-[30vh] pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[78rem]">
         <Reveal className="max-w-[54rem]">

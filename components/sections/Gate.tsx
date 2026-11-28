@@ -67,7 +67,7 @@ export default function Gate() {
           role="dialog"
           aria-modal="true"
           aria-labelledby="gate-title"
-          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[rgb(7_11_20/0.74)] px-4 py-10 [@media(max-height:720px)]:py-4"
+          className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-[rgb(10_16_30/0.74)] px-4 py-10 [@media(max-height:720px)]:py-4"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0, transition: { duration: 0.9, ease: [0.4, 0, 0.2, 1] } }}
@@ -81,7 +81,7 @@ export default function Gate() {
           >
             <div className="flex items-center justify-between gap-4 border-b border-hairline pb-4">
               <span className="flex items-center gap-2.5">
-                <GciSeal size={56} className="[@media(max-height:720px)]:h-11 [@media(max-height:720px)]:w-11" />
+                <GciSeal size={52} className="[@media(max-height:720px)]:w-10" />
                 <span className="hidden font-display text-[1.15rem] leading-none tracking-[0.14em] text-titanium sm:inline">
                   {entity.short}
                 </span>
@@ -105,7 +105,7 @@ export default function Gate() {
 
             <button
               type="button"
-              className="group relative mt-7 flex h-14 w-full [@media(max-height:720px)]:mt-5 [@media(max-height:720px)]:h-12 touch-manipulation items-center justify-between overflow-hidden rounded-sharp border border-amber bg-amber px-5 text-left transition-colors select-none [-webkit-touch-callout:none] hover:border-amber-bright hover:bg-amber-bright"
+              className="group relative mt-7 flex h-14 w-full [@media(max-height:720px)]:mt-5 [@media(max-height:720px)]:h-12 touch-manipulation items-center justify-between overflow-hidden rounded-sharp border border-gold bg-gold px-5 text-left transition-colors select-none [-webkit-touch-callout:none] hover:border-gold-light hover:bg-gold-light"
               onPointerDown={startHold}
               // A long press on a phone must not open the text-selection or callout menu.
               onContextMenu={(e) => e.preventDefault()}

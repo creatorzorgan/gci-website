@@ -47,7 +47,7 @@ export default function Sidebar() {
         <>
           <motion.div
             key="menu-scrim"
-            className="fixed inset-0 z-40 bg-[rgb(7_11_20/0.6)]"
+            className="fixed inset-0 z-40 bg-[rgb(10_16_30/0.6)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -76,18 +76,21 @@ export default function Sidebar() {
               </button>
             </div>
 
-            <div className="flex items-center gap-4 border-b border-hairline px-5 py-5">
-              <GciSeal size={68} />
-              <div>
-                <p className="font-classical text-[1.6rem] leading-none font-semibold tracking-[0.06em] text-titanium">
-                  {entity.short}
-                </p>
-                <p className="mt-2 font-display text-[1.05rem] leading-[1.2] text-titanium-dim">
-                  Global Confederation
+            {/* Identity block after Kiran's sheet: emblem beside the stacked name, GCI below. */}
+            <div className="border-b border-hairline px-5 pt-6 pb-5">
+              <div className="flex items-center gap-4">
+                <GciSeal size={84} className="shrink-0" />
+                <p className="font-display text-[1.02rem] leading-[1.3] tracking-[0.04em] text-titanium">
+                  Global
+                  <br />
+                  Confederation
                   <br />
                   of Industries
                 </p>
               </div>
+              <p className="mt-5 border-t border-hairline pt-4 font-classical text-[2.6rem] leading-none font-medium tracking-[0.08em] text-titanium-dim">
+                {entity.short}
+              </p>
             </div>
 
             <ol className="flex-1 py-3">
@@ -148,7 +151,7 @@ export default function Sidebar() {
                   setOpen(false);
                   setDrawerOpen(true);
                 }}
-                className="label chamfer w-full bg-amber px-4 py-3 text-left font-medium text-obsidian transition-colors hover:bg-amber-bright"
+                className="label chamfer w-full bg-gold px-4 py-3 text-left font-medium text-obsidian transition-colors hover:bg-gold-light"
               >
                 Initiative index <span className="ml-1.5 opacity-60">/{initiativeCount}</span>
               </button>

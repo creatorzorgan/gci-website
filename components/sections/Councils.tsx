@@ -44,7 +44,7 @@ function Range({ c }: { c: (typeof councils)[number] }) {
 /** Part II's note on the Central Secretariat chartering further Working Groups. */
 function LivingMandate() {
   return (
-    <aside className="border-l border-gold/60 bg-[rgb(7_11_20/0.78)] py-3 pr-4 pl-4 backdrop-blur-md">
+    <aside className="border-l border-gold/60 bg-[rgb(10_16_30/0.78)] py-3 pr-4 pl-4 backdrop-blur-md">
       <p className="label text-gold">{councilsIntro.livingMandate.name}</p>
       <p className="mt-2 text-[0.875rem] leading-relaxed text-titanium-dim [@media(max-height:820px)]:text-[0.8125rem] [@media(max-height:820px)]:leading-snug">
         {councilsIntro.livingMandate.body}
@@ -235,9 +235,9 @@ export default function Councils() {
               <LivingMandate />
             </div>
             <p className="label mt-6">
-              <span className="text-amber">{pad(councils.length)}</span> councils ·{" "}
-              <span className="text-amber">{divisions.length}</span> divisions ·{" "}
-              <span className="text-amber">{initiativeCount}</span> initiatives
+              <span className="text-gold-ink">{pad(councils.length)}</span> councils ·{" "}
+              <span className="text-gold-ink">{divisions.length}</span> divisions ·{" "}
+              <span className="text-gold-ink">{initiativeCount}</span> initiatives
             </p>
             <div
               className={`mt-8 grid max-w-[78rem] grid-cols-6 gap-3 ${introLive ? "pointer-events-auto" : ""}`}
@@ -254,7 +254,7 @@ export default function Councils() {
                     {c.label}
                   </span>
                   <span className="mt-4 flex w-full items-center justify-between">
-                    <span className="rounded-full bg-amber/15 px-2 py-0.5 label text-[0.625rem] text-amber">
+                    <span className="rounded-full bg-gold/15 px-2 py-0.5 label text-[0.625rem] text-gold-ink">
                       <Range c={c} />
                     </span>
                     <span aria-hidden className="text-gold transition-transform group-hover:translate-x-1">
@@ -321,8 +321,8 @@ export default function Councils() {
                     {council.directorate}
                   </p>
                   <p className="label mt-5">
-                    <span className="text-amber">{pad(councilInitiativeCount(council))}</span>{" "}
-                    initiatives · <span className="text-amber">{pad(council.divisions.length)}</span>{" "}
+                    <span className="text-gold-ink">{pad(councilInitiativeCount(council))}</span>{" "}
+                    initiatives · <span className="text-gold-ink">{pad(council.divisions.length)}</span>{" "}
                     divisions
                   </p>
                 </motion.div>
@@ -375,9 +375,9 @@ export default function Councils() {
           <LivingMandate />
         </div>
         <p className="label mt-5">
-          <span className="text-amber">{pad(councils.length)}</span> councils ·{" "}
-          <span className="text-amber">{divisions.length}</span> divisions ·{" "}
-          <span className="text-amber">{initiativeCount}</span> initiatives
+          <span className="text-gold-ink">{pad(councils.length)}</span> councils ·{" "}
+          <span className="text-gold-ink">{divisions.length}</span> divisions ·{" "}
+          <span className="text-gold-ink">{initiativeCount}</span> initiatives
         </p>
 
         <div className="mt-10 grid gap-3 md:grid-cols-2">
@@ -398,7 +398,7 @@ export default function Councils() {
                   <h3 className="mt-3 font-display text-[1.3rem] leading-[1.16] font-light text-titanium">
                     {c.title}
                   </h3>
-                  <p className="mt-3 inline-block rounded-full bg-amber/15 px-2.5 py-1 label text-[0.625rem] text-amber">
+                  <p className="mt-3 inline-block rounded-full bg-gold/15 px-2.5 py-1 label text-[0.625rem] text-gold-ink">
                     <Range c={c} /> · {councilInitiativeCount(c)} initiatives · {c.divisions.length} divisions
                   </p>
                 </>

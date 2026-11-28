@@ -134,7 +134,7 @@ export default function Chrome() {
         <span className="absolute -right-px -bottom-px h-2.5 w-2.5 border-r border-b border-gold/70" />
       </div>
 
-      <header className="fixed inset-x-3 top-3 z-30 flex h-14 items-center justify-between gap-4 border-b border-hairline bg-[rgb(7_11_20/0.88)] px-4 sm:px-6">
+      <header className="fixed inset-x-3 top-3 z-30 flex h-14 items-center justify-between gap-4 border-b border-hairline bg-[rgb(10_16_30/0.88)] px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <button
           type="button"
@@ -173,7 +173,7 @@ export default function Chrome() {
         <button
           type="button"
           onClick={() => setDrawerOpen(true)}
-          className="label chamfer shrink-0 bg-amber px-4 py-2.5 font-medium text-obsidian transition-colors hover:bg-amber-bright"
+          className="label chamfer shrink-0 bg-gold px-4 py-2.5 font-medium text-obsidian transition-colors hover:bg-gold-light"
         >
           Index <span className="ml-1.5 opacity-60">/{initiativeCount}</span>
         </button>
@@ -181,7 +181,7 @@ export default function Chrome() {
 
       <nav
         aria-label="Briefing chapters"
-        className="fixed inset-x-3 bottom-3 z-30 grid h-14 grid-cols-[1fr_auto] items-center gap-4 border-t border-hairline bg-[rgb(7_11_20/0.88)] px-4 sm:grid-cols-[1fr_auto_1fr] sm:px-6"
+        className="fixed inset-x-3 bottom-3 z-30 grid h-14 grid-cols-[1fr_auto] items-center gap-4 border-t border-hairline bg-[rgb(10_16_30/0.88)] px-4 sm:grid-cols-[1fr_auto_1fr] sm:px-6"
       >
         <p className="label truncate text-titanium-dim">
           <span aria-hidden className="mr-2.5 inline-block h-[7px] w-[7px] bg-gold" />
@@ -216,7 +216,7 @@ export default function Chrome() {
           <span className="label">Briefing</span>
           <span className="relative block h-px w-24 bg-hairline-strong">
             <motion.span
-              className="absolute inset-0 origin-left bg-amber"
+              className="absolute inset-0 origin-left bg-gold"
               style={{ scaleX: scrollYProgress }}
             />
           </span>

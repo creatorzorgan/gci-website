@@ -40,7 +40,7 @@ class CanvasBoundary extends Component<{ children: ReactNode }, { failed: boolea
           className="h-full w-full"
           style={{
             background:
-              "radial-gradient(60% 50% at 50% 45%, rgb(212 175 55 / 0.10), transparent 70%), #070B14",
+              "radial-gradient(60% 50% at 50% 45%, rgb(30 63 101 / 0.4), transparent 70%), #0A101E",
           }}
         />
       );

@@ -28,11 +28,11 @@ export const latticeVertex = /* glsl */ `
   varying float vAlpha;
   varying vec3 vColor;
 
-  const vec3 GOLD = vec3(0.86, 0.70, 0.26);
-  const vec3 TITANIUM = vec3(0.84, 0.87, 0.92);
+  const vec3 GOLD = vec3(0.847, 0.737, 0.400);
+  const vec3 TITANIUM = vec3(0.878, 0.906, 0.945);
   // Cool platinum-blue edge, in key with the navy palette.
-  const vec3 CYAN = vec3(0.58, 0.68, 0.86);
-  const vec3 CREAM = vec3(0.93, 0.88, 0.80);
+  const vec3 CYAN = vec3(0.353, 0.412, 0.502); // steel #5A6980
+  const vec3 CREAM = vec3(0.902, 0.800, 0.502);
 
   vec3 target(int i) {
     if (i == 1) return aT1;
@@ -149,7 +149,7 @@ export const threadVertex = /* glsl */ `
     gl_Position = projectionMatrix * mv;
     gl_PointSize = uSize * (0.5 + aSeed.y) * uPixelRatio / max(0.5, -mv.z);
 
-    vColor = vec3(0.92, 0.72, 0.32);
+    vColor = vec3(0.847, 0.737, 0.400);
     float ends = smoothstep(0.0, 0.12, t) * smoothstep(1.0, 0.88, t);
     vAlpha = uBright * ends * (0.35 + 0.65 * aSeed.x);
   }

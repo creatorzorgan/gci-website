@@ -26,7 +26,7 @@ export default function Legal() {
       ref={ref}
       id="legal"
       aria-label={statute.title}
-      className="relative bg-[linear-gradient(180deg,rgb(7_11_20/0)_0%,rgb(7_11_20/0.9)_18%,rgb(7_11_20/0.96)_100%)] px-6 pt-[38vh] pb-28 sm:px-10 lg:px-16"
+      className="relative bg-[linear-gradient(180deg,rgb(10_16_30/0)_0%,rgb(10_16_30/0.9)_18%,rgb(10_16_30/0.96)_100%)] px-6 pt-[38vh] pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[60rem]">
         <p className="label bullet text-titanium-dim">06 / Statutory governance</p>

@@ -36,7 +36,7 @@ export default function IndexDrawer() {
         <>
           <motion.div
             key="scrim"
-            className="fixed inset-0 z-40 bg-[rgb(7_11_20/0.6)]"
+            className="fixed inset-0 z-40 bg-[rgb(10_16_30/0.6)]"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -58,9 +58,9 @@ export default function IndexDrawer() {
               <div>
                 <p className="label bullet text-titanium-dim">Initiative index</p>
                 <p className="label mt-1.5">
-                  <span className="text-amber">{initiativeCount}</span> initiatives ·{" "}
-                  <span className="text-amber">{divisions.length}</span> divisions ·{" "}
-                  <span className="text-amber">{pad(councils.length)}</span> councils
+                  <span className="text-gold-ink">{initiativeCount}</span> initiatives ·{" "}
+                  <span className="text-gold-ink">{divisions.length}</span> divisions ·{" "}
+                  <span className="text-gold-ink">{pad(councils.length)}</span> councils
                 </p>
               </div>
               <button

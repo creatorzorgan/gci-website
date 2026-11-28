@@ -92,7 +92,7 @@ function Lattice({ count }: { count: number }) {
   const outerMaterial = useMemo(
     () =>
       new THREE.LineBasicMaterial({
-        color: new THREE.Color("#c8a24a"),
+        color: new THREE.Color("#C9A54A"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -104,7 +104,7 @@ function Lattice({ count }: { count: number }) {
   const innerMaterial = useMemo(
     () =>
       new THREE.LineBasicMaterial({
-        color: new THREE.Color("#e8d6b0"),
+        color: new THREE.Color("#E6CC80"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -287,7 +287,7 @@ export default function Scene() {
       dpr={[1, dpr]}
       camera={{ position: [0, 0, 6.6], fov: 34, near: 0.1, far: 60 }}
       gl={{ antialias: false, alpha: false, powerPreference: "high-performance" }}
-      onCreated={({ gl }) => gl.setClearColor("#070B14", 1)}
+      onCreated={({ gl }) => gl.setClearColor("#0A101E", 1)}
     >
       <PerformanceMonitor
         onDecline={() => setDpr(1)}

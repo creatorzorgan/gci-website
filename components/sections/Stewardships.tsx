@@ -17,7 +17,7 @@ export default function Stewardships() {
       ref={ref}
       id="stewardships"
       aria-label={stewardships.title}
-      className="relative bg-[rgb(7_11_20/0.7)] px-6 pt-24 pb-28 sm:px-10 lg:px-16"
+      className="relative bg-[rgb(10_16_30/0.7)] px-6 pt-24 pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[78rem]">
         <Reveal className="max-w-[54rem]">

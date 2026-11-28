@@ -56,7 +56,7 @@ function Purposes() {
       <p className="label mt-0 lg:mt-9">{vision.purposeIntro}</p>
       <ol className="mt-3 grid max-w-[76rem] gap-px border border-hairline bg-hairline lg:grid-cols-3">
         {vision.purposes.map((purpose, i) => (
-          <li key={purpose.name} className="bg-[rgb(15_23_42/0.82)] px-4 py-3 sm:p-5 xl:p-6 max-lg:[@media(max-height:720px)]:py-2.5">
+          <li key={purpose.name} className="bg-[rgb(21_30_47/0.82)] px-4 py-3 sm:p-5 xl:p-6 max-lg:[@media(max-height:720px)]:py-2.5">
             <button
               type="button"
               aria-expanded={open === i}
@@ -163,7 +163,7 @@ export default function Thesis() {
         <motion.div
           aria-hidden
           style={{ opacity: veil, backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)" }}
-          className="absolute inset-0 bg-[rgb(7_11_20/0.5)]"
+          className="absolute inset-0 bg-[rgb(10_16_30/0.5)]"
         />
         <motion.div
           style={{ opacity: beatC }}

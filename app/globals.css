@@ -1,25 +1,28 @@
 @import "tailwindcss";
 
 @theme {
-  /* Kiran's institutional palette (website.pdf, Nov 2026). */
-  --color-obsidian: #070b14; /* Deep Obsidian Navy: page, top bar */
-  --color-carbon: #0f172a; /* Midnight Slate: cards, modals */
-  --color-graphite: #172036; /* raised panels */
-  --color-hairline: rgb(148 163 184 / 0.14);
-  --color-hairline-strong: rgb(148 163 184 / 0.28);
-  --color-titanium: #e2e8f0; /* Platinum Alabaster: headlines, body */
-  --color-titanium-dim: #a3b1c4;
-  --color-steel: #94a3b8; /* Steel Slate: sub-nav, metadata, legal */
-  --color-gold: #d4af37; /* Brushed Imperial Gold: labels, hairlines, active tabs */
-  --color-gold-bright: #e6c55c;
-  --color-amber: #f59e0b; /* Warm Amber Gold: primary CTAs, status */
-  --color-amber-bright: #fbb435;
-  --color-crimson: #d8473f;
+  /* Kiran's palette, sampled from his brand sheet (28 Nov 2026). Navy, brushed gold,
+     platinum and steel only: no orange, no green. */
+  --color-obsidian: #0a101e; /* Deep Navy: page, top bar */
+  --color-carbon: #151e2f; /* Card Navy: cards, modals */
+  --color-graphite: #192134; /* Midnight Navy: raised panels */
+  --color-blueprint: #1e3f65; /* Blueprint Blue: grids and glows only */
+  --color-hairline: rgb(224 231 241 / 0.1);
+  --color-hairline-strong: rgb(224 231 241 / 0.2);
+  --color-titanium: #e0e7f1; /* Platinum: headlines, body */
+  --color-titanium-dim: #aab5c6; /* platinum at 75%: reading text */
+  --color-steel: #8593a8; /* steel, lifted for small text (5.8:1) */
+  --color-steel-deep: #5a6980; /* Steel: secondary buttons, quiet lines */
+  --color-gold: #c9a54a; /* Brushed Gold: fills, lines, the seal */
+  --color-gold-ink: #d8bc66; /* gold text, light end of the brush */
+  --color-gold-bright: #d8bc66;
+  --color-gold-light: #e6cc80; /* hover */
+  --color-gold-deep: #b18c36; /* dark end of the brush */
 
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-display: var(--font-cinzel), "Trajan Pro", ui-serif, Georgia, serif;
   --font-classical: var(--font-cinzel), "Trajan Pro", ui-serif, Georgia, serif;
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-sans: var(--font-barlow), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-barlow-condensed), var(--font-barlow), ui-sans-serif, sans-serif;
 
   --radius-sharp: 2px;
 }
@@ -45,12 +48,12 @@ body {
 }
 
 ::selection {
-  background: rgb(212 175 55 / 0.35);
+  background: rgb(201 165 74 / 0.35);
   color: #fff;
 }
 
 :focus-visible {
-  outline: 1px solid var(--color-amber);
+  outline: 1.5px solid var(--color-gold);
   outline-offset: 3px;
 }
 
@@ -69,11 +72,11 @@ body {
 
 /* Fine blueprint grid with one gold rule, after the footer pattern in Kiran's mockup. */
 .blueprint {
-  background-color: rgb(15 23 42 / 0.55);
+  background-color: rgb(21 30 47 / 0.55);
   background-image:
-    linear-gradient(90deg, transparent calc(70% - 0.5px), rgb(212 175 55 / 0.35) 70%, transparent calc(70% + 0.5px)),
-    linear-gradient(rgb(148 163 184 / 0.07) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(148 163 184 / 0.07) 1px, transparent 1px);
+    linear-gradient(90deg, transparent calc(70% - 0.5px), rgb(201 165 74 / 0.45) 70%, transparent calc(70% + 0.5px)),
+    linear-gradient(rgb(30 63 101 / 0.35) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(30 63 101 / 0.35) 1px, transparent 1px);
   background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 
@@ -94,7 +97,7 @@ details[open] > summary .disclose-toggle::after {
 
 /* Tinted panel with a specular hairline. No blur, so it stays cheap. */
 .panel {
-  background: linear-gradient(180deg, rgb(23 32 54 / 0.8), rgb(15 23 42 / 0.9));
+  background: linear-gradient(180deg, rgb(25 33 52 / 0.85), rgb(21 30 47 / 0.92));
   border: 1px solid var(--color-hairline);
   border-radius: var(--radius-sharp);
   box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
@@ -119,7 +122,7 @@ details[open] > summary .disclose-toggle::after {
   border-radius: inherit;
   background: radial-gradient(
     340px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    rgb(212 175 55 / 0.13),
+    rgb(201 165 74 / 0.13),
     transparent 62%
   );
   opacity: 0;
@@ -141,7 +144,7 @@ details[open] > summary .disclose-toggle::after {
     from var(--beam-angle),
     transparent 0deg,
     transparent 300deg,
-    rgb(230 197 92 / 0.9) 345deg,
+    rgb(216 188 102 / 0.9) 345deg,
     transparent 360deg
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -180,7 +183,7 @@ details[open] > summary .disclose-toggle::after {
   top: -3px;
   width: 6px;
   height: 6px;
-  border: 1px solid var(--color-amber);
+  border: 1px solid var(--color-gold);
   border-radius: 50%;
 }
 
@@ -190,7 +193,7 @@ details[open] > summary .disclose-toggle::after {
   top: 0;
   height: 1px;
   width: 56px;
-  background: linear-gradient(90deg, var(--color-amber), rgb(245 158 11 / 0.2));
+  background: linear-gradient(90deg, var(--color-gold), rgb(201 165 74 / 0.2));
   transform-origin: 0 0;
 }
 
