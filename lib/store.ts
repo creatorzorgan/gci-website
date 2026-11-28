@@ -110,6 +110,14 @@ type UIState = {
   setSelected: (division: number, row: number) => void;
   drawerOpen: boolean;
   setDrawerOpen: (v: boolean) => void;
+  /** "Request a briefing" dialog, optionally opened for one topic (a council name). */
+  briefingOpen: boolean;
+  briefingTopic: string | null;
+  openBriefing: (topic?: string | null) => void;
+  closeBriefing: () => void;
+  /** Council shown in the phone and tablet carousel (below 1280 px). */
+  stackedCouncil: number;
+  setStackedCouncil: (k: number) => void;
   /** Left sidebar menu. */
   menuOpen: boolean;
   setMenuOpen: (v: boolean) => void;
@@ -137,6 +145,12 @@ export const useUI = create<UIState>((set) => ({
     }),
   drawerOpen: false,
   setDrawerOpen: (drawerOpen) => set({ drawerOpen }),
+  briefingOpen: false,
+  briefingTopic: null,
+  openBriefing: (topic = null) => set({ briefingOpen: true, briefingTopic: topic, menuOpen: false, drawerOpen: false }),
+  closeBriefing: () => set({ briefingOpen: false }),
+  stackedCouncil: 0,
+  setStackedCouncil: (stackedCouncil) => set({ stackedCouncil }),
   menuOpen: false,
   setMenuOpen: (menuOpen) => set({ menuOpen }),
   tier: "high",
@@ -160,12 +174,17 @@ export function pageTop(id: string) {
 /** Scroll target for division `g`, in whichever councils layout is showing. */
 export function divisionY(g: number) {
   if (frame.vw >= PINNED_COUNCILS_MIN_W) return sectionY("councils", divisionProgress(g));
-  // In the stacked layout the councils are collapsed cards: open the one holding it.
-  const el = document.getElementById(`division-${divisions[g].code}`);
-  for (let d = el?.closest("details"); d; d = d.parentElement?.closest("details") ?? null) {
-    d.open = true;
+  // Carousel layout: select the council that holds it, then land on the programme once it
+  // has rendered.
+  const id = `division-${divisions[g].code}`;
+  if (useUI.getState().stackedCouncil !== divisions[g].councilIndex) {
+    useUI.getState().setStackedCouncil(divisions[g].councilIndex);
+    window.setTimeout(() => {
+      const t = pageTop(id);
+      if (t !== null) scrollToY(t - 96);
+    }, 420);
   }
-  const top = pageTop(`division-${divisions[g].code}`);
+  const top = pageTop(id) ?? pageTop("council-panel");
   return top === null ? sectionY("councils", divisionProgress(g)) : top - 96;
 }
 

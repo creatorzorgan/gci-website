@@ -1,7 +1,8 @@
 "use client";
 
-import { entity, particulars, portal, statute } from "@/content/briefing";
+import { entity, particulars, portal, statute, statuteSummaries } from "@/content/briefing";
 import { useSectionRange } from "@/lib/hooks";
+import { STATUTE_SHORT } from "@/lib/nav";
 import { scrollToY } from "@/lib/store";
 import { Disclose } from "../ui/Disclose";
 
@@ -26,16 +27,25 @@ export default function Legal() {
       ref={ref}
       id="legal"
       aria-label={statute.title}
-      className="relative bg-[linear-gradient(180deg,rgb(10_16_30/0)_0%,rgb(10_16_30/0.9)_18%,rgb(10_16_30/0.96)_100%)] px-6 pt-[38vh] pb-28 sm:px-10 lg:px-16"
+      className="legible relative bg-[linear-gradient(180deg,rgb(10_16_30/0)_0%,rgb(10_16_30/0.9)_18%,rgb(10_16_30/0.96)_100%)] px-6 pt-[38vh] pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[60rem]">
-        <p className="label bullet text-titanium-dim">06 / Statutory governance</p>
-        <h2 className="mt-5 font-classical font-medium uppercase text-[clamp(1.3rem,2.5vw,2.2rem)] leading-[1.16] tracking-[0.02em] text-titanium">
-          {statute.title}
+        <p className="label bullet text-titanium-dim">06 / Rules & governance</p>
+        <h2 className="mt-5 font-classical font-medium uppercase text-[clamp(1.5rem,2.8vw,2.4rem)] leading-[1.14] tracking-[0.02em] text-titanium">
+          The rules GCI <span className="text-gold-ink">is bound by.</span>
         </h2>
+        <p className="mt-5 max-w-[40rem] text-[1.0625rem] leading-relaxed text-titanium-dim">
+          Six short sections. Each one starts with a plain summary; tap it to read the full legal text.
+        </p>
+        <p className="label mt-4">{statute.title}</p>
 
-        {/* Corporate & Institutional Particulars */}
-        <dl className="mt-10 border-t border-hairline">
+        {/* Corporate & Institutional Particulars: the charter wording, one tap away. */}
+        <Disclose
+          className="mt-10 border-y border-hairline"
+          summaryClassName="py-4"
+          summary={<p className="text-[1rem] text-titanium">Company details</p>}
+        >
+        <dl className="border-t border-hairline">
           {particulars.map((p) => (
             <div
               key={p.name}
@@ -46,9 +56,10 @@ export default function Legal() {
             </div>
           ))}
         </dl>
+        </Disclose>
 
         <nav aria-label="Charter sections" className="mt-12">
-          <p className="label text-titanium-dim">Contents</p>
+          <p className="label text-titanium-dim">The six sections</p>
           <ol className="mt-3 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
             {statute.sections.map((s) => (
               <li key={s.n}>
@@ -58,7 +69,7 @@ export default function Legal() {
                   className="grid grid-cols-[1.75rem_1fr] text-left text-[0.875rem] leading-snug text-titanium-dim transition-colors hover:text-gold-bright"
                 >
                   <span className="label pt-0.5 text-gold">{s.n}</span>
-                  <span>{s.title}</span>
+                  <span>{STATUTE_SHORT[Number(s.n) - 1] ?? s.title}</span>
                 </button>
               </li>
             ))}
@@ -73,10 +84,16 @@ export default function Legal() {
               className="border-b border-hairline-strong"
               summaryClassName="py-5"
               summary={
-                <h3 className="grid grid-cols-[2.25rem_1fr] font-display text-[1.25rem] leading-[1.22] font-light text-titanium sm:text-[1.4rem]">
-                  <span className="text-gold">{s.n}.</span>
-                  <span>{s.title}</span>
-                </h3>
+                <>
+                  <h3 className="grid grid-cols-[2.25rem_1fr] font-display text-[1.25rem] leading-[1.22] font-light text-titanium sm:text-[1.4rem]">
+                    <span className="text-gold">{s.n}.</span>
+                    <span>{s.title}</span>
+                  </h3>
+                  <p className="mt-2 pl-[2.25rem] text-[0.9375rem] leading-relaxed text-titanium-dim">
+                    {statuteSummaries[Number(s.n) - 1]}
+                  </p>
+                  <p className="label mt-2 pl-[2.25rem] text-gold-ink">Read the full legal text</p>
+                </>
               }
             >
               <ol className="pb-4">
@@ -103,8 +120,8 @@ export default function Legal() {
           <img
             src="/brand/gci-lockup.svg"
             alt="Global Confederation of Industries (GCI), India"
-            width={1147}
-            height={300}
+            width={798}
+            height={160}
             className="mb-8 h-auto w-full max-w-[22rem]"
           />
           <p className="label text-titanium">{portal.footer.title}</p>

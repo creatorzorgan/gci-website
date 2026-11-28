@@ -2,7 +2,7 @@
 
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef, useState } from "react";
-import { councils, entity, initiativeCount, statute } from "@/content/briefing";
+import { briefing, councils, entity, initiativeCount, statute } from "@/content/briefing";
 import { CHAPTERS, STATUTE_SHORT, chapterY, councilY, currentChapter, statuteY, type ChapterId } from "@/lib/nav";
 import { scrollToY, useUI } from "@/lib/store";
 import { GciSeal } from "./Logo";
@@ -15,6 +15,7 @@ export default function Sidebar() {
   const open = useUI((s) => s.menuOpen);
   const setOpen = useUI((s) => s.setMenuOpen);
   const setDrawerOpen = useUI((s) => s.setDrawerOpen);
+  const openBriefing = useUI((s) => s.openBriefing);
   const activeCouncil = useUI((s) => s.activeCouncil);
   const [here, setHere] = useState<ChapterId>("hero");
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -151,9 +152,16 @@ export default function Sidebar() {
                   setOpen(false);
                   setDrawerOpen(true);
                 }}
-                className="label chamfer w-full bg-gold px-4 py-3 text-left font-medium text-obsidian transition-colors hover:bg-gold-light"
+                className="label min-h-11 w-full border border-gold/60 px-4 py-3 text-left text-gold-ink transition-colors hover:border-gold hover:bg-gold/10"
               >
-                Initiative index <span className="ml-1.5 opacity-60">/{initiativeCount}</span>
+                All initiatives <span className="ml-1.5 opacity-70">/{initiativeCount}</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => openBriefing()}
+                className="label chamfer mt-2.5 min-h-11 w-full bg-gold px-4 py-3 text-left font-medium text-obsidian transition-colors hover:bg-gold-light"
+              >
+                {briefing.cta}
               </button>
               <p className="label mt-4 text-[0.625rem] leading-relaxed">{entity.identityBar.join(" | ")}</p>
             </div>

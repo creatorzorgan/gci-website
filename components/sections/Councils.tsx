@@ -7,7 +7,7 @@ import {
   useScroll,
   useTransform,
 } from "motion/react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   councilInitiativeCount,
   councilRange,
@@ -19,17 +19,22 @@ import {
   pad,
 } from "@/content/briefing";
 import { useSectionRange } from "@/lib/hooks";
+import { councilFromHash, councilY } from "@/lib/nav";
 import {
   COUNCILS_INTRO_FRAC,
   COUNCILS_SECTION_VH,
   councilProgress,
   divisionAt,
   divisionProgress,
+  frame,
   scrollToY,
   sectionY,
   useUI,
 } from "@/lib/store";
-import { Disclose } from "../ui/Disclose";
+import { Fit } from "../ui/Fit";
+import { COUNCIL_ICON, GoldIcon } from "../ui/icons";
+import CouncilCarousel from "./CouncilCarousel";
+import { CopyLink, TechDetail } from "./councilBits";
 
 /** Initiative range of a council, as in the charter's summary table: "#1–#24". */
 function Range({ c }: { c: (typeof councils)[number] }) {
@@ -101,7 +106,7 @@ function InitiativeList({ g }: { g: number }) {
                 dense ? "py-[0.24rem] [@media(max-height:820px)]:py-[0.12rem]" : "py-[0.45rem] [@media(max-height:820px)]:py-[0.22rem]"
               }`}
             >
-              <span className={`label ${open ? "text-gold" : ""}`}>{pad(item.n)}</span>
+              <span className={`label ${open ? "text-gold" : "text-titanium"}`}>{pad(item.n)}</span>
               <span
                 title={open ? undefined : item.name}
                 className={`min-w-0 ${dense ? "text-[0.8125rem]" : "text-[0.875rem]"} leading-snug transition-colors duration-200 ${
@@ -130,6 +135,7 @@ function InitiativeList({ g }: { g: number }) {
                   >
                     {item.body}
                   </p>
+                  <TechDetail text={item.detail} className={`pl-[2.75rem] ${dense ? "pb-2" : "pb-3"}`} />
                 </motion.div>
               )}
             </AnimatePresence>
@@ -175,6 +181,7 @@ export default function Councils() {
   const setActiveCouncil = useUI((s) => s.setActiveCouncil);
   const setActiveDivision = useUI((s) => s.setActiveDivision);
   const setDrawerOpen = useUI((s) => s.setDrawerOpen);
+  const openBriefing = useUI((s) => s.openBriefing);
 
   useMotionValueEvent(p, "change", (v) => {
     const g = v <= 0 || v >= 0.999 ? -1 : divisionAt(v);
@@ -207,12 +214,30 @@ export default function Councils() {
   const division = divisions[g];
   const goTo = (k: number) => scrollToY(sectionY("councils", councilProgress(k)));
 
+  // A shared link (#council-energy) opens that council once the visitor is through the gate.
+  useEffect(() => {
+    const k = councilFromHash();
+    if (k < 0) return;
+    let raf = 0;
+    let tries = 0;
+    const wait = () => {
+      const s = useUI.getState();
+      if (s.cleared && frame.ranges.councils) {
+        window.setTimeout(() => scrollToY(councilY(k)), 600);
+        return;
+      }
+      if (tries++ < 1800) raf = requestAnimationFrame(wait);
+    };
+    raf = requestAnimationFrame(wait);
+    return () => cancelAnimationFrame(raf);
+  }, []);
+
   return (
     <section
       ref={ref}
       id="councils"
       aria-label={councilsIntro.title}
-      className="relative"
+      className="legible relative"
       // Intro + one hold per division + one viewport to release the pin (xl and up).
       style={{ ["--councils-h" as string]: `${COUNCILS_SECTION_VH}vh` }}
     >
@@ -221,12 +246,12 @@ export default function Councils() {
         <div className="sticky top-0 h-screen overflow-hidden">
           <motion.div
             style={{ opacity: introOpacity }}
-            className="pointer-events-none absolute inset-0 flex flex-col justify-end px-16 pb-28"
+            className="pointer-events-none absolute inset-0 flex flex-col justify-end px-16 pt-24 pb-28"
           >
-            <p className="label bullet text-titanium-dim">03 / Councils</p>
+            <Fit anchor="end" className="scrim">
+            <p className="label bullet text-titanium-dim">03 / Six councils</p>
             <h2 className="mt-5 max-w-[50rem] font-classical font-medium uppercase text-[clamp(1.8rem,3.4vw,3.3rem)] leading-[1.1] tracking-[0.02em] text-titanium">
-              The Six Governing Councils <span className="text-gold">&amp;</span> 100-Initiative
-              Architecture
+              Six councils. <span className="text-gold-ink">One hundred initiatives.</span> One plan.
             </h2>
             <div className="mt-6 grid max-w-[78rem] grid-cols-[minmax(0,33rem)_minmax(0,30rem)] gap-x-12 [@media(max-height:820px)]:mt-4">
               <p className="text-[1.0625rem] leading-relaxed text-titanium-dim [@media(max-height:820px)]:text-[0.9375rem]">
@@ -236,7 +261,7 @@ export default function Councils() {
             </div>
             <p className="label mt-6">
               <span className="text-gold-ink">{pad(councils.length)}</span> councils ·{" "}
-              <span className="text-gold-ink">{divisions.length}</span> divisions ·{" "}
+              <span className="text-gold-ink">{divisions.length}</span> programmes ·{" "}
               <span className="text-gold-ink">{initiativeCount}</span> initiatives
             </p>
             <div
@@ -249,7 +274,10 @@ export default function Councils() {
                   onClick={() => goTo(k)}
                   className="panel group flex flex-col items-start p-4 text-left transition-colors hover:border-gold/60"
                 >
-                  <span className="label text-gold">Council {c.numeral}</span>
+                  <span className="flex w-full items-center justify-between">
+                    <span className="label text-gold">Council {c.numeral}</span>
+                    <GoldIcon icon={COUNCIL_ICON[c.key]} size={22} />
+                  </span>
                   <span className="mt-2 font-display text-[1.15rem] leading-[1.15] font-light text-titanium">
                     {c.label}
                   </span>
@@ -264,11 +292,12 @@ export default function Councils() {
                 </button>
               ))}
             </div>
+            </Fit>
           </motion.div>
 
           <motion.div
             style={{ opacity: matrixOpacity }}
-            className={`absolute inset-0 grid ${introLive ? "pointer-events-none" : ""} grid-cols-[3.25rem_minmax(0,1fr)_minmax(0,34vw)_minmax(0,1fr)] gap-x-8 px-16 pt-24 pb-24 [@media(max-height:820px)]:pt-[4.75rem] [@media(max-height:820px)]:pb-[4.5rem]`}
+            className={`absolute inset-0 grid ${introLive ? "pointer-events-none" : ""} grid-cols-[3.25rem_minmax(0,1fr)_minmax(0,34vw)_minmax(0,1fr)] grid-rows-[minmax(0,1fr)] gap-x-8 px-16 pt-24 pb-24 [@media(max-height:820px)]:pt-[4.75rem] [@media(max-height:820px)]:pb-[4.5rem]`}
           >
             <nav aria-label="Councils" className="flex flex-col justify-center gap-1">
               {councils.map((c, k) => (
@@ -298,7 +327,8 @@ export default function Councils() {
               ))}
             </nav>
 
-            <div className="flex flex-col justify-center pr-6">
+            <div className="flex min-h-0 flex-col justify-center pr-6">
+              <Fit className="scrim">
               <AnimatePresence mode="wait" initial={false}>
                 <motion.div
                   key={shown}
@@ -313,26 +343,39 @@ export default function Councils() {
                   >
                     {council.numeral}
                   </p>
-                  <p className="label mt-5 text-titanium-dim">Council {council.numeral}</p>
+                  <p className="label mt-5 flex items-center gap-2.5 text-titanium-dim">
+                    <GoldIcon icon={COUNCIL_ICON[council.key]} size={18} />
+                    Council {council.numeral}
+                  </p>
                   <h3 className="mt-3 max-w-[19rem] font-display text-[clamp(1.35rem,1.75vw,1.9rem)] leading-[1.12] font-light tracking-[-0.012em] text-titanium">
                     {council.title}
                   </h3>
-                  <p className="mt-4 max-w-[19rem] border-l border-gold/60 pl-3 text-[0.8125rem] leading-snug text-titanium-dim italic">
+                  <p className="mt-4 max-w-[19rem] border-l border-gold/60 pl-3 text-[0.9375rem] leading-snug text-titanium-dim">
                     {council.directorate}
                   </p>
                   <p className="label mt-5">
                     <span className="text-gold-ink">{pad(councilInitiativeCount(council))}</span>{" "}
                     initiatives · <span className="text-gold-ink">{pad(council.divisions.length)}</span>{" "}
-                    divisions
+                    programmes
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => openBriefing(council.title)}
+                    className="label chamfer mt-6 min-h-11 bg-gold px-4 py-2.5 font-medium text-obsidian transition-colors hover:bg-gold-light"
+                  >
+                    Partner with this council
+                  </button>
+                  <CopyLink councilKey={council.key} className="mt-2.5 flex" />
                 </motion.div>
               </AnimatePresence>
+              </Fit>
             </div>
 
             {/* The lattice occupies this column. */}
             <div aria-hidden />
 
             <div className="flex min-h-0 flex-col justify-center">
+              <Fit className="scrim">
               <div className="flex items-center justify-between gap-4">
                 <DivisionTabs k={shown} active={g} />
                 <button
@@ -340,7 +383,7 @@ export default function Councils() {
                   onClick={() => setDrawerOpen(true)}
                   className="label border-b border-hairline-strong pb-1 text-titanium-dim transition-colors hover:text-gold-bright"
                 >
-                  Full index
+                  All initiatives
                 </button>
               </div>
               <AnimatePresence mode="wait" initial={false}>
@@ -351,13 +394,14 @@ export default function Councils() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.26 }}
                 >
-                  <p className="label mt-5 text-gold [@media(max-height:820px)]:mt-3">Division {division.code}</p>
+                  <p className="label mt-5 text-gold [@media(max-height:820px)]:mt-3">Programme {division.code}</p>
                   <h4 className="mt-1.5 mb-4 font-display text-[1.3rem] leading-[1.15] font-light text-titanium [@media(max-height:820px)]:mb-2 [@media(max-height:820px)]:text-[1.15rem]">
                     {division.title}
                   </h4>
                   <InitiativeList g={g} />
                 </motion.div>
               </AnimatePresence>
+              </Fit>
             </div>
           </motion.div>
         </div>
@@ -366,7 +410,7 @@ export default function Councils() {
       {/* Below 1280 px: no pinning. Six council cards; a tap opens divisions, a tap on an
           initiative opens its charter text. */}
       <div className="px-6 py-24 sm:px-10 xl:hidden">
-        <p className="label bullet text-titanium-dim">03 / Councils</p>
+        <p className="label bullet text-titanium-dim">03 / Six councils</p>
         <h2 className="mt-5 font-classical font-medium uppercase text-[clamp(1.45rem,6.4vw,2.4rem)] leading-[1.12] tracking-[0.02em] text-titanium">
           {councilsIntro.title}
         </h2>
@@ -374,73 +418,13 @@ export default function Councils() {
         <div className="mt-6 max-w-[40rem]">
           <LivingMandate />
         </div>
-        <p className="label mt-5">
+        <p className="scrim label mt-5">
           <span className="text-gold-ink">{pad(councils.length)}</span> councils ·{" "}
-          <span className="text-gold-ink">{divisions.length}</span> divisions ·{" "}
+          <span className="text-gold-ink">{divisions.length}</span> programmes ·{" "}
           <span className="text-gold-ink">{initiativeCount}</span> initiatives
         </p>
 
-        <div className="mt-10 grid gap-3 md:grid-cols-2">
-          {councils.map((c) => (
-            <Disclose
-              key={c.key}
-              id={`council-${c.key}`}
-              className="panel self-start open:border-gold/60 open:md:col-span-2"
-              summaryClassName="p-5"
-              summary={
-                <>
-                  <div className="flex items-baseline gap-3">
-                    <span aria-hidden className="font-display text-[2rem] leading-none font-light text-gold">
-                      {c.numeral}
-                    </span>
-                    <span className="label text-gold">Council {c.numeral}</span>
-                  </div>
-                  <h3 className="mt-3 font-display text-[1.3rem] leading-[1.16] font-light text-titanium">
-                    {c.title}
-                  </h3>
-                  <p className="mt-3 inline-block rounded-full bg-gold/15 px-2.5 py-1 label text-[0.625rem] text-gold-ink">
-                    <Range c={c} /> · {councilInitiativeCount(c)} initiatives · {c.divisions.length} divisions
-                  </p>
-                </>
-              }
-            >
-              <div className="px-5 pb-5">
-                <p className="border-l border-gold/60 pl-3 text-[0.875rem] leading-snug text-titanium-dim italic">
-                  {c.directorate}
-                </p>
-                {c.divisions.map((d) => (
-                  <section key={d.code} id={`division-${d.code}`} className="mt-7">
-                    <p className="label text-gold">Division {d.code}</p>
-                    <h4 className="mt-1 text-[0.9375rem] leading-snug font-medium text-titanium">
-                      {d.title}
-                    </h4>
-                    <ol className="mt-3 border-t border-hairline">
-                      {d.initiatives.map((item) => (
-                        <li key={item.n} className="border-b border-hairline">
-                          <Disclose
-                            summaryClassName="py-3"
-                            summary={
-                              <p className="grid grid-cols-[2.25rem_1fr] items-baseline gap-x-1">
-                                <span className="label text-gold">{pad(item.n)}</span>
-                                <span className="text-[0.9375rem] leading-snug text-titanium">
-                                  {item.name}
-                                </span>
-                              </p>
-                            }
-                          >
-                            <p className="pb-4 pl-[2.5rem] text-[0.875rem] leading-relaxed text-titanium-dim">
-                              {item.body}
-                            </p>
-                          </Disclose>
-                        </li>
-                      ))}
-                    </ol>
-                  </section>
-                ))}
-              </div>
-            </Disclose>
-          ))}
-        </div>
+        <CouncilCarousel />
       </div>
     </section>
   );

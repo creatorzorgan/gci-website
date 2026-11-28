@@ -1,15 +1,32 @@
 "use client";
 
-import { animate, motion, useMotionValue, useScroll, useTransform } from "motion/react";
-import { useEffect } from "react";
-import { entity, hero } from "@/content/briefing";
+import { animate, motion, useInView, useMotionValue, useScroll, useTransform } from "motion/react";
+import { useEffect, useRef, useState } from "react";
+import { briefing, entity, hero, initiativeCount } from "@/content/briefing";
 import { useSectionRange } from "@/lib/hooks";
 import { useUI } from "@/lib/store";
+import { Fit } from "../ui/Fit";
 import { TypeOn } from "../ui/text";
+
+/** A number that counts up once when it comes into view. */
+function Count({ to }: { to: number }) {
+  const ref = useRef<HTMLSpanElement>(null);
+  const inView = useInView(ref, { once: true });
+  const reduced = useUI((s) => s.reducedMotion);
+  const [n, setN] = useState(0);
+  useEffect(() => {
+    if (!inView) return;
+    const c = animate(0, to, { duration: reduced ? 0 : 1.4, ease: [0.2, 0.7, 0.2, 1], onUpdate: (v) => setN(Math.round(v)) });
+    return () => c.stop();
+  }, [inView, to, reduced]);
+  return <span ref={ref}>{n}</span>;
+}
 
 export default function Hero() {
   const ref = useSectionRange<HTMLElement>("hero");
   const cleared = useUI((s) => s.cleared);
+  const openBriefing = useUI((s) => s.openBriefing);
+  const setDrawerOpen = useUI((s) => s.setDrawerOpen);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   // The headline types on once clearance is given, not on scroll.
@@ -28,7 +45,7 @@ export default function Hero() {
   return (
     <section ref={ref} id="apex" aria-label="Apex node" className="relative h-[200vh]">
       <div
-        className={`sticky top-0 flex h-screen flex-col justify-end px-6 pt-24 pb-28 max-lg:[@media(max-height:720px)]:pb-[5.25rem] transition-opacity duration-700 sm:px-10 lg:px-16 ${
+        className={`legible sticky top-0 flex h-screen flex-col justify-end px-6 pt-24 pb-28 max-lg:[@media(max-height:720px)]:pb-[5.25rem] transition-opacity duration-700 sm:px-10 lg:px-16 ${
           cleared ? "opacity-100" : "opacity-0"
         }`}
       >
@@ -38,8 +55,9 @@ export default function Hero() {
           style={{ opacity: exitOpacity }}
           className="pointer-events-none absolute inset-x-0 bottom-0 h-[78%] bg-[linear-gradient(0deg,rgb(10_16_30/0.94)_0%,rgb(10_16_30/0.82)_55%,rgb(10_16_30/0)_100%)] lg:hidden"
         />
-        <motion.div style={{ opacity: exitOpacity, y: exitY }} className="relative max-w-[60rem]">
-          <p className="label bullet text-titanium-dim">01 / Apex node</p>
+        <Fit anchor="end">
+        <motion.div style={{ opacity: exitOpacity, y: exitY }} className="scrim relative max-w-[60rem]">
+          <p className="label bullet text-titanium-dim">01 / About GCI</p>
 
           <h1 className="mt-5 font-classical text-[clamp(1.85rem,3.15vw,3.5rem)] leading-[1.04] font-medium tracking-[0.02em] uppercase max-lg:[@media(max-height:720px)]:mt-3 max-lg:[@media(max-height:720px)]:text-[1.75rem]">
             <TypeOn
@@ -64,12 +82,42 @@ export default function Hero() {
             <p className="mt-7 max-w-[34rem] text-[1.0625rem] leading-relaxed text-titanium-dim max-lg:[@media(max-height:720px)]:mt-4 max-lg:[@media(max-height:720px)]:text-[0.9375rem]">
               {hero.lede}
             </p>
+            <dl className="mt-7 flex gap-7 sm:gap-10 max-lg:[@media(max-height:720px)]:mt-4">
+              {hero.stats.map((s) => (
+                <div key={s.label}>
+                  <dt className="sr-only">{s.label}</dt>
+                  <dd className="font-classical text-[clamp(2rem,3.4vw,2.9rem)] leading-none text-gold-ink">
+                    <Count to={s.value} />
+                  </dd>
+                  <dd className="label mt-2 text-titanium-dim">{s.label}</dd>
+                </div>
+              ))}
+            </dl>
+
+            <div className="mt-7 flex flex-wrap gap-2.5 sm:gap-3 max-lg:[@media(max-height:720px)]:mt-4">
+              <button
+                type="button"
+                onClick={() => openBriefing()}
+                className="label chamfer min-h-12 bg-gold px-4 py-3 font-medium text-obsidian transition-colors hover:bg-gold-light sm:px-5"
+              >
+                {briefing.cta}
+              </button>
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(true)}
+                className="label min-h-12 border border-gold/60 px-4 py-3 text-gold-ink transition-colors hover:border-gold hover:bg-gold/10 sm:px-5"
+              >
+                <span className="sm:hidden">All {initiativeCount} initiatives</span>
+                <span className="hidden sm:inline">See all {initiativeCount} initiatives</span>
+              </button>
+            </div>
+
             <p className="label mt-6 text-titanium-dim max-lg:[@media(max-height:720px)]:mt-3">
-              {entity.name} <span className="mx-2 text-gold">/</span> {entity.structure}
+              {entity.name} <span className="mx-2 text-gold">/</span> {entity.plainStructure}
             </p>
 
-            <div className="mt-9 border-t border-hairline pt-4 max-lg:[@media(max-height:720px)]:mt-4 max-lg:[@media(max-height:720px)]:pt-3">
-              <p className="label">Institutional counterparts</p>
+            <div className="mt-9 hidden border-t border-hairline pt-4 sm:block max-lg:[@media(max-height:720px)]:mt-4 max-lg:[@media(max-height:720px)]:pt-3">
+              <p className="label">{entity.counterpartsLabel}</p>
               <ul className="mt-2.5 flex max-w-[52rem] flex-wrap gap-x-5 gap-y-1.5">
                 {entity.counterparts.map((c) => (
                   <li key={c.short} className="label text-titanium-dim" title={c.full}>
@@ -80,6 +128,7 @@ export default function Hero() {
             </div>
           </motion.div>
         </motion.div>
+        </Fit>
 
         <motion.p
           style={{ opacity: cue }}

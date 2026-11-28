@@ -6,6 +6,7 @@ import {
   frame,
   pageTop,
   sectionY,
+  useUI,
 } from "./store";
 
 /** Header and frame height to keep clear when landing on an element. */
@@ -13,12 +14,12 @@ const OFFSET = 96;
 
 /** Chapters of the briefing, in page order. `id` matches frame.ranges. */
 export const CHAPTERS = [
-  { id: "hero", n: "01", label: "Apex node" },
-  { id: "thesis", n: "02", label: "Founding vision" },
-  { id: "councils", n: "03", label: "Governing councils" },
-  { id: "restoration", n: "04", label: "Planetary restoration" },
-  { id: "stewardships", n: "05", label: "Stewardships" },
-  { id: "legal", n: "06", label: "Statutory governance" },
+  { id: "hero", n: "01", label: "About GCI" },
+  { id: "thesis", n: "02", label: "What we do" },
+  { id: "councils", n: "03", label: "Six councils" },
+  { id: "restoration", n: "04", label: "Restoring nature" },
+  { id: "stewardships", n: "05", label: "Seven promises" },
+  { id: "legal", n: "06", label: "Rules & governance" },
 ] as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
@@ -57,9 +58,9 @@ export function chapterY(id: ChapterId) {
 /** Scroll target for council `k`; in the stacked layout its card is opened first. */
 export function councilY(k: number) {
   if (frame.vw >= PINNED_COUNCILS_MIN_W) return sectionY("councils", councilProgress(k));
-  const el = document.getElementById(`council-${councils[k].key}`);
-  if (el instanceof HTMLDetailsElement) el.open = true;
-  const top = pageTop(`council-${councils[k].key}`);
+  // Carousel layout: select the council, then land on the cards so the choice is visible.
+  useUI.getState().setStackedCouncil(k);
+  const top = pageTop("council-carousel");
   return top === null ? chapterY("councils") : top - OFFSET;
 }
 
@@ -81,4 +82,10 @@ export function currentChapter(y = frame.y): ChapterId {
     if (top !== undefined && y >= top - vh * 0.5) current = c.id;
   }
   return current;
+}
+
+/** Council index from a shared link such as `#council-energy`, or -1. */
+export function councilFromHash(hash = typeof window === "undefined" ? "" : window.location.hash) {
+  const m = /^#council-([a-z]+)$/.exec(hash);
+  return m ? councils.findIndex((c) => c.key === m[1]) : -1;
 }

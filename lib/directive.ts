@@ -73,6 +73,21 @@ function boundaryWarp(y: number, top: number, vh: number) {
 const WARP = 0.9;
 const COUNCIL_SCALE = 0.64;
 
+/** Council VI into the closed loop, by viewports from the top of Part III (e). No tearing. */
+function toLoop(d: Directive, e: number) {
+  d.from = COUNCIL_COUNT;
+  d.to = 7;
+  d.mix = smoothstep(-0.9, 0.5, e);
+  d.glitch = 0;
+  d.flow = d.mix;
+  // Dimmed once the reading pages fill the screen, so the loop never fights the text.
+  d.bright = 0.92 * (1 - 0.55 * smoothstep(0.5, 1.3, e));
+  d.scale = COUNCIL_SCALE + 0.14 * d.mix;
+  // The closed loop sits up and to the right, behind the reading column.
+  d.offsetX = 1.5 * d.mix;
+  d.offsetY = 0.55 * d.mix;
+}
+
 export function computeDirective(d: Directive) {
   const y = frame.y;
   const vh = frame.vh;
@@ -151,22 +166,13 @@ export function computeDirective(d: Directive) {
         d.to = d.from;
       }
     }
-    d.glitch = smoothstep(0.985, 1, c);
-  } else {
-    // Parts III and IV scroll as reading pages over the closed loop. The morph runs over
-    // the first viewport of Part III, whatever the section's length.
+    // The last viewport before Part III has no text: the council form starts turning into
+    // the closed loop here, so the gap shows a clean morph rather than a held form.
     const e = (y - r.restoration.top) / vh;
-    d.from = 6;
-    d.to = 7;
-    d.mix = smoothstep(-0.3, 0.6, e);
-    d.glitch = 1 - smoothstep(-0.3, 0, e);
-    d.flow = d.mix;
-    // Dimmed once the reading pages fill the screen, so the loop never fights the text.
-    d.bright = 0.92 * (1 - 0.55 * smoothstep(0.5, 1.3, e));
-    d.scale = COUNCIL_SCALE + 0.14 * d.mix;
-    // The closed loop sits up and to the right, behind the reading column.
-    d.offsetX = 1.5 * d.mix;
-    d.offsetY = 0.55 * d.mix;
+    if (e > -1) toLoop(d, e);
+  } else {
+    // Parts III and IV scroll as reading pages over the closed loop.
+    toLoop(d, (y - r.restoration.top) / vh);
   }
 
   d.warp = Math.max(boundaryWarp(y, r.thesis.top, vh), boundaryWarp(y, r.councils.top, vh)) * WARP;

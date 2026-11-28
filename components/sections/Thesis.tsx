@@ -4,6 +4,8 @@ import { motion, useScroll, useTransform, type MotionValue } from "motion/react"
 import { useState } from "react";
 import { vision } from "@/content/briefing";
 import { useSectionRange } from "@/lib/hooks";
+import { Fit } from "../ui/Fit";
+import { GCI_ICON, GoldIcon, JOB_ICON, OLD_ICON } from "../ui/icons";
 import { TypeOn } from "../ui/text";
 
 /** Opacity for a beat that enters, holds, then exits between `a` and `b`. */
@@ -34,7 +36,7 @@ function Rise({
 function Definition({ progress }: { progress: MotionValue<number> }) {
   return (
     <>
-      <p className="label bullet text-titanium-dim">02 / Founding vision</p>
+      <p className="label bullet text-titanium-dim">02 / What we do</p>
       <h2 className="mt-5 max-w-[60rem] font-classical font-medium uppercase text-[clamp(1.6rem,3.6vw,3.4rem)] leading-[1.1] tracking-[0.02em]">
         <TypeOn text={vision.headline} progress={progress} from={0.04} to={0.14} />
       </h2>
@@ -63,7 +65,10 @@ function Purposes() {
               onClick={() => setOpen(i)}
               className="flex w-full items-baseline gap-3 text-left sm:pointer-events-none sm:block"
             >
-              <span className="label text-gold">0{i + 1}</span>
+              <span className="flex items-center gap-2.5">
+                <GoldIcon icon={JOB_ICON[i]} size={22} className="sm:h-7 sm:w-7" />
+                <span className="label text-gold">0{i + 1}</span>
+              </span>
               <span className="mt-1.5 block font-display text-[1.125rem] leading-tight font-light text-titanium sm:mt-3 sm:text-[1.45rem] max-lg:[@media(max-height:720px)]:mt-1 max-lg:[@media(max-height:720px)]:text-[1.0625rem]">
                 {purpose.name}
               </span>
@@ -99,45 +104,53 @@ export default function Thesis() {
 
   return (
     <section ref={ref} id="thesis" aria-label={vision.title} className="relative h-[500vh]">
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div className="legible sticky top-0 h-screen overflow-hidden">
         {/* A. Definition and the three-part mandate. Below lg they are two beats (A1, A2). */}
         <motion.div
           style={{ opacity: beatA }}
-          className="absolute inset-0 hidden flex-col justify-center px-16 py-20 lg:flex"
+          className="absolute inset-0 hidden flex-col justify-center px-16 py-24 lg:flex"
         >
-          <Definition progress={p} />
-          <Purposes />
+          <Fit className="scrim">
+            <Definition progress={p} />
+            <Purposes />
+          </Fit>
         </motion.div>
         <motion.div
           style={{ opacity: beatA1 }}
-          className="absolute inset-0 flex flex-col justify-center px-6 py-20 sm:px-10 lg:hidden"
+          className="absolute inset-0 flex flex-col justify-center px-6 py-24 sm:px-10 lg:hidden"
         >
-          <Definition progress={p} />
+          <Fit className="scrim">
+            <Definition progress={p} />
+          </Fit>
         </motion.div>
         <motion.div
           style={{ opacity: beatA2 }}
-          className="absolute inset-0 flex flex-col justify-center px-6 py-20 sm:px-10 lg:hidden"
+          className="absolute inset-0 flex flex-col justify-center px-6 py-24 sm:px-10 lg:hidden"
         >
-          <Purposes />
+          <Fit className="scrim">
+            <Purposes />
+          </Fit>
         </motion.div>
 
         {/* B. Contrast: the form fractures into six silos behind this, then re-integrates. */}
         <motion.div
           style={{ opacity: beatB }}
-          className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10 lg:px-16"
+          className="absolute inset-0 flex flex-col justify-center px-6 py-24 sm:px-10 lg:px-16"
         >
+          <Fit>
           <div className="grid w-full items-center gap-4 sm:gap-6 lg:grid-cols-[1fr_minmax(0,24rem)_1fr]">
             <motion.div style={{ x: leftX }} className="panel p-4 sm:p-6 lg:p-7">
               <p className="label">{vision.contrast.incumbent.label}</p>
               <ul className="mt-3 space-y-1 sm:mt-4 sm:space-y-3">
-                {vision.contrast.incumbent.lines.map((line) => (
-                  <li
-                    key={line}
-                    className="border-l border-hairline-strong pl-4 text-[0.9375rem] leading-snug text-titanium-dim sm:text-[1rem]"
-                  >
-                    {line}
-                  </li>
-                ))}
+                {vision.contrast.incumbent.lines.map((line, i) => {
+                  const Icon = OLD_ICON[i];
+                  return (
+                    <li key={line} className="flex items-center gap-3 text-[0.9375rem] leading-snug text-titanium-dim sm:text-[1rem]">
+                      <Icon aria-hidden size={18} strokeWidth={1.4} className="shrink-0 text-steel" />
+                      {line}
+                    </li>
+                  );
+                })}
               </ul>
             </motion.div>
 
@@ -146,17 +159,16 @@ export default function Thesis() {
             <motion.div style={{ x: rightX }} className="panel p-4 sm:p-6 lg:p-7">
               <p className="label text-gold">{vision.contrast.gci.label}</p>
               <ul className="mt-3 space-y-1 sm:mt-4 sm:space-y-2.5">
-                {vision.contrast.gci.lines.map((line) => (
-                  <li
-                    key={line}
-                    className="border-l border-gold/70 pl-4 text-[0.9375rem] leading-snug text-titanium sm:text-[1rem]"
-                  >
+                {vision.contrast.gci.lines.map((line, i) => (
+                  <li key={line} className="flex items-center gap-3 text-[0.9375rem] leading-snug text-titanium sm:text-[1rem]">
+                    <GoldIcon icon={GCI_ICON[i]} size={18} />
                     {line}
                   </li>
                 ))}
               </ul>
             </motion.div>
           </div>
+          </Fit>
         </motion.div>
 
         {/* C. The commons: the form stays pinned, a dark blur rises, the closing statement over it. */}
@@ -167,14 +179,16 @@ export default function Thesis() {
         />
         <motion.div
           style={{ opacity: beatC }}
-          className="absolute inset-0 flex flex-col justify-center px-6 sm:px-10 lg:px-16"
+          className="absolute inset-0 flex flex-col justify-center px-6 py-24 sm:px-10 lg:px-16"
         >
-          <p className="label bullet text-titanium-dim">Intellectual property</p>
-          <Rise progress={p} at={0.72} className="mt-6 max-w-[64rem]">
-            <p className="font-display text-[clamp(1.6rem,3.4vw,3rem)] leading-[1.14] font-light tracking-[-0.014em] text-titanium">
-              {vision.closing}
-            </p>
-          </Rise>
+          <Fit className="scrim">
+            <p className="label bullet text-titanium-dim">{vision.closingLabel}</p>
+            <Rise progress={p} at={0.72} className="mt-6 max-w-[64rem]">
+              <p className="font-display text-[clamp(1.6rem,3.4vw,3rem)] leading-[1.14] font-light tracking-[-0.014em] text-titanium">
+                {vision.closing}
+              </p>
+            </Rise>
+          </Fit>
         </motion.div>
       </div>
     </section>

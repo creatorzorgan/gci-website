@@ -20,7 +20,7 @@ export default function Callouts() {
   const initiative = division.initiatives[selected[g] ?? 0];
 
   return (
-    <div className="pointer-events-none fixed inset-0 z-20 hidden xl:block" aria-hidden>
+    <div className="legible pointer-events-none fixed inset-0 z-20 hidden xl:block" aria-hidden>
       <div
         className="callout"
         ref={(el) => {
@@ -71,9 +71,9 @@ type GalaxyLabel = {
 /** Labels on the galaxy in the hero. Same order as the anchors in the scene. */
 const GALAXY_LABELS: GalaxyLabel[] = [
   // Wording kept clear of governmental terms (charter Part V, 1.2).
-  { title: "Apex node", sub: "Central Secretariat · six councils", dx: 52, dy: -58, dir: 1 },
-  { title: "Public counterparts", sub: "Union Ministries · State Secretariats", dx: -44, dy: -40, dir: -1 },
-  { title: "Institutional capital", sub: "Non-debt · infrastructure", dx: -30, dy: 46, dir: -1 },
+  { title: "GCI at the centre", sub: "Central Secretariat · six councils", dx: 52, dy: -58, dir: 1 },
+  { title: "Government partners", sub: "Union Ministries · State Secretariats", dx: -44, dy: -40, dir: -1 },
+  { title: "Investors", sub: "Long-term, non-debt capital", dx: -30, dy: 46, dir: -1 },
 ];
 
 /**

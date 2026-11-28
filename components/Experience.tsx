@@ -9,12 +9,14 @@ import SmoothScroll from "./providers/SmoothScroll";
 import Councils from "./sections/Councils";
 import Gate from "./sections/Gate";
 import Hero from "./sections/Hero";
+import Closing from "./sections/Closing";
 import Legal from "./sections/Legal";
 import Restoration from "./sections/Restoration";
 import Stewardships from "./sections/Stewardships";
 import Thesis from "./sections/Thesis";
 import Callouts, { GalaxyLabels } from "./ui/Callouts";
 import Chrome from "./ui/Chrome";
+import Briefing from "./ui/Briefing";
 import IndexDrawer from "./ui/IndexDrawer";
 import Sidebar from "./ui/Sidebar";
 
@@ -95,10 +97,12 @@ export default function Experience() {
           <Councils />
           <Restoration />
           <Stewardships />
+          <Closing />
           <Legal />
         </main>
 
         <IndexDrawer />
+        <Briefing />
         <Sidebar />
       </SmoothScroll>
     </MotionConfig>

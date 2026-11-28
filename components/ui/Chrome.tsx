@@ -2,7 +2,7 @@
 
 import { motion, useMotionValue, useMotionValueEvent, useScroll } from "motion/react";
 import { useState } from "react";
-import { councils, entity, initiativeCount } from "@/content/briefing";
+import { briefing, councils, entity, initiativeCount } from "@/content/briefing";
 import {
   COUNCILS_INTRO_FRAC,
   DIVISION_FRAC,
@@ -11,7 +11,6 @@ import {
   councilProgress,
   councilSpan,
   frame,
-  pageTop,
   scrollToY,
   sectionY,
   useUI,
@@ -33,33 +32,32 @@ function getStops(): Stop[] {
   if (!r.hero || !r.thesis || !r.councils || !r.restoration || !r.stewardships || !r.legal) return [];
   const vh = frame.vh;
   return [
-    { label: "01 / Apex node", start: 0, target: r.hero.top },
+    { label: "01 / About GCI", start: 0, target: r.hero.top },
     {
-      label: "02 / Founding vision",
+      label: "02 / What we do",
       start: r.thesis.top - vh * 0.5,
       target: sectionY("thesis", 0.17),
     },
     {
-      label: "02 / Founding vision · Contrast",
+      label: "02 / What we do · Old vs new",
       start: sectionY("thesis", 0.32),
       target: sectionY("thesis", 0.48),
     },
     {
-      label: "02 / Founding vision · Commons",
+      label: "02 / What we do · Who benefits",
       start: sectionY("thesis", 0.655),
       target: sectionY("thesis", 0.9),
     },
     {
-      label: "03 / Councils",
+      label: "03 / Six councils",
       start: r.councils.top - vh * 0.5,
       target: sectionY("councils", COUNCILS_INTRO_FRAC * 0.4),
     },
     // Pinned layout: each council's chapter starts where its text swaps in (see divisionAt).
     // Stacked layout: each council is an article in the page.
-    ...councils.map((c, k) => {
+    // Carousel layout (below 1280 px): the councils share one panel, so no stop per council.
+    ...(frame.vw < PINNED_COUNCILS_MIN_W ? [] : councils).map((c, k) => {
       const label = `03.${c.numeral} / ${c.label}`;
-      const top = frame.vw < PINNED_COUNCILS_MIN_W ? pageTop(`council-${c.key}`) : null;
-      if (top !== null) return { label, start: top - vh * 0.3, target: top - 96 };
       return {
         label,
         start: sectionY(
@@ -70,16 +68,16 @@ function getStops(): Stop[] {
       };
     }),
     {
-      label: "04 / Planetary restoration",
+      label: "04 / Restoring nature",
       start: r.restoration.top - vh * 0.5,
       target: r.restoration.top + vh * 0.3 - 96,
     },
     {
-      label: "05 / Stewardships",
+      label: "05 / Seven promises",
       start: r.stewardships.top - vh * 0.5,
       target: r.stewardships.top,
     },
-    { label: "06 / Statutory governance", start: r.legal.top - vh * 0.6, target: r.legal.top + vh * 0.3 },
+    { label: "06 / Rules & governance", start: r.legal.top - vh * 0.6, target: r.legal.top + vh * 0.3 },
   ];
 }
 
@@ -89,10 +87,11 @@ const IDENTITY_SHOW = ["hidden md:inline", "hidden lg:inline", "hidden 2xl:inlin
 export default function Chrome() {
   const cleared = useUI((s) => s.cleared);
   const setDrawerOpen = useUI((s) => s.setDrawerOpen);
+  const openBriefing = useUI((s) => s.openBriefing);
   const setMenuOpen = useUI((s) => s.setMenuOpen);
   const { scrollY, scrollYProgress } = useScroll();
   const [current, setCurrent] = useState(0);
-  const [label, setLabel] = useState("01 / Apex node");
+  const [label, setLabel] = useState("01 / About GCI");
   const fill = useMotionValue(0);
 
   useMotionValueEvent(scrollY, "change", (y) => {
@@ -134,7 +133,7 @@ export default function Chrome() {
         <span className="absolute -right-px -bottom-px h-2.5 w-2.5 border-r border-b border-gold/70" />
       </div>
 
-      <header className="fixed inset-x-3 top-3 z-30 flex h-14 items-center justify-between gap-4 border-b border-hairline bg-[rgb(10_16_30/0.88)] px-4 sm:px-6">
+      <header className="fixed inset-x-3 top-3 z-30 flex h-14 items-center justify-between gap-4 border-b border-hairline bg-[rgb(10_16_30/0.96)] px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <button
           type="button"
@@ -170,20 +169,40 @@ export default function Chrome() {
           </span>
         </a>
         </div>
-        <button
-          type="button"
-          onClick={() => setDrawerOpen(true)}
-          className="label chamfer shrink-0 bg-gold px-4 py-2.5 font-medium text-obsidian transition-colors hover:bg-gold-light"
-        >
-          Index <span className="ml-1.5 opacity-60">/{initiativeCount}</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2.5">
+          <button
+            type="button"
+            onClick={() => setDrawerOpen(true)}
+            className="label min-h-11 border border-gold/60 px-3.5 py-2.5 text-gold-ink transition-colors hover:border-gold hover:bg-gold/10 sm:px-4"
+          >
+            <span className="sm:hidden">All {initiativeCount}</span>
+            <span className="hidden sm:inline">
+              All initiatives <span className="ml-1 opacity-70">/{initiativeCount}</span>
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => openBriefing()}
+            className="label chamfer hidden min-h-11 bg-gold px-4 py-2.5 font-medium text-obsidian transition-colors hover:bg-gold-light md:block"
+          >
+            {briefing.cta}
+          </button>
+        </div>
       </header>
 
       <nav
         aria-label="Briefing chapters"
-        className="fixed inset-x-3 bottom-3 z-30 grid h-14 grid-cols-[1fr_auto] items-center gap-4 border-t border-hairline bg-[rgb(10_16_30/0.88)] px-4 sm:grid-cols-[1fr_auto_1fr] sm:px-6"
+        className="fixed inset-x-3 bottom-3 z-30 grid h-14 grid-cols-[1fr_auto] items-center gap-3 border-t border-hairline bg-[rgb(10_16_30/0.96)] px-3 sm:px-6 md:grid-cols-[1fr_auto_1fr]"
       >
-        <p className="label truncate text-titanium-dim">
+        {/* Phones: the briefing request lives here, always one thumb away. */}
+        <button
+          type="button"
+          onClick={() => openBriefing()}
+          className="label chamfer min-h-10 justify-self-start bg-gold px-3.5 py-2.5 font-medium text-obsidian md:hidden"
+        >
+          {briefing.cta}
+        </button>
+        <p className="label hidden truncate text-titanium-dim md:block">
           <span aria-hidden className="mr-2.5 inline-block h-[7px] w-[7px] bg-gold" />
           <Scramble text={label} />
         </p>
@@ -212,7 +231,7 @@ export default function Chrome() {
           </button>
         </div>
 
-        <div aria-hidden className="hidden items-center justify-end gap-3 sm:flex">
+        <div aria-hidden className="hidden items-center justify-end gap-3 md:flex">
           <span className="label">Briefing</span>
           <span className="relative block h-px w-24 bg-hairline-strong">
             <motion.span
