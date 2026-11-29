@@ -62,6 +62,7 @@ function Lattice({ count }: { count: number }) {
           uFrom: { value: 0 },
           uTo: { value: 0 },
           uLight: { value: 0 },
+          uLoop: { value: 0 },
         },
       }),
     [],
@@ -157,8 +158,9 @@ function Lattice({ count }: { count: number }) {
       }
       material.uniforms.uLight.value = light ? 1 : 0;
       ringMaterial.uniforms.uLight.value = light ? 1 : 0;
-      outerMaterial.color.set(light ? "#B18C36" : "#C9A54A");
-      innerMaterial.color.set(light ? "#192134" : "#E6CC80");
+      // Light mode keeps one rule: gold for the galaxy, blueprint blue for all line work.
+      outerMaterial.color.set(light ? "#1E3F65" : "#C9A54A");
+      innerMaterial.color.set(light ? "#1E3F65" : "#E6CC80");
       gl.setClearColor(light ? "#E0E7F1" : "#0A101E", 1);
     }
 
@@ -197,6 +199,8 @@ function Lattice({ count }: { count: number }) {
     u.uTime.value += dt * (1 - calm * 0.85);
     u.uFrom.value = directive.from;
     u.uTo.value = directive.to;
+    // How much of the form is the closed loop (shape 7), for its light-mode colour.
+    u.uLoop.value = directive.to === 7 ? directive.mix : directive.from === 7 ? 1 : 0;
     u.uMix.value = directive.mix;
     u.uFracture.value = s.fracture;
     u.uCollapse.value = directive.collapse;
@@ -224,7 +228,8 @@ function Lattice({ count }: { count: number }) {
     const galaxy =
       gm * gm * (1 - s.fracture) * (1 - directive.collapse) * (1 - directive.warp) * s.boot;
     // On phones the lobes cross the hero text; keep them as a faint outline there.
-    const lobeLevel = narrow ? 0.45 : 1;
+    // Thin blue lines need more presence on the platinum page than gold needs on navy.
+    const lobeLevel = (narrow ? 0.45 : 1) * (ui.theme === "light" ? 1.6 : 1);
     outerMaterial.opacity = galaxy * 0.24 * lobeLevel * Math.min(1, s.bright * 1.2);
     innerMaterial.opacity = galaxy * 0.15 * lobeLevel * Math.min(1, s.bright * 1.2);
     ringMaterial.uniforms.uOpacity.value = galaxy * s.ring;

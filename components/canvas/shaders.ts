@@ -112,6 +112,7 @@ export const latticeVertex = /* glsl */ `
 
 export const pointFragment = /* glsl */ `
   uniform float uLight;
+  uniform float uLoop;
   varying float vAlpha;
   varying vec3 vColor;
 
@@ -124,8 +125,13 @@ export const pointFragment = /* glsl */ `
       // Light theme: drawn normally on platinum, so glowing gold and platinum become
       // deep gold and navy points (his palette), a little firmer so they read.
       float sat = max(max(c.r, c.g), c.b) - min(min(c.r, c.g), c.b);
-      c = mix(vec3(0.098, 0.129, 0.204), vec3(0.694, 0.549, 0.212), smoothstep(0.12, 0.3, sat));
-      a = smoothstep(0.5, 0.15, d);
+      // The closed loop is line work, so its ink is blueprint blue: #26568F, the brighter end of
+      // #1E3F65, so the thin dots still read as blue rather than grey.
+      vec3 ink = mix(vec3(0.098, 0.129, 0.204), vec3(0.149, 0.337, 0.561), uLoop);
+      // On the loop only the true gold motes stay gold; warm-tinted points take the blue ink.
+      float warm = smoothstep(mix(0.12, 0.34, uLoop), mix(0.3, 0.46, uLoop), sat);
+      c = mix(ink, vec3(0.694, 0.549, 0.212), warm);
+      a = smoothstep(0.5, 0.15, d) * (1.0 + 1.1 * uLoop);
     }
     gl_FragColor = vec4(c, a * vAlpha);
   }
