@@ -63,6 +63,13 @@
   filter: brightness(0.72) saturate(1.25) contrast(1.15);
 }
 
+/* Top and bottom bars: a firmer, slightly larger label so the chrome reads at a glance. */
+.bar .label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+}
+
 /* Light cards: white paper with a hairline edge and a soft lift, so the light page reads as
    one surface instead of navy patches. Unlayered, so it wins over bg utilities on .island. */
 :root[data-theme="light"] .panel,
