@@ -9,7 +9,7 @@ import { GciSeal } from "./Logo";
 import { ThemeChooser } from "./ThemeToggle";
 
 /**
- * Left sidebar menu, after the client's mockup: the seal, the six chapters, the six
+ * Left sidebar menu, after the client's mockup: the seal, the seven chapters, the six
  * councils and the six statute sections, with a gold marker on the one being read.
  */
 export default function Sidebar() {

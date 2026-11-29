@@ -420,7 +420,8 @@ export const chapters = [
   { id: "hero", n: "01", label: "GCI" },
   { id: "thesis", n: "02", label: "What we do" },
   { id: "councils", n: "03", label: "Six councils" },
-  { id: "restoration", n: "04", label: "Restoration" },
-  { id: "stewardships", n: "05", label: "Stewardships" },
-  { id: "legal", n: "06", label: "Governance" },
+  { id: "priorities", n: "04", label: "Priorities" },
+  { id: "restoration", n: "05", label: "Restoration" },
+  { id: "stewardships", n: "06", label: "Stewardships" },
+  { id: "legal", n: "07", label: "Governance" },
 ] as const;

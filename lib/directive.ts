@@ -137,6 +137,8 @@ export function computeDirective(d: Directive) {
   d.labels = 0;
 
   if (!r.hero || !r.thesis || !r.councils || !r.restoration || !r.legal) return;
+  // The closed loop takes over where the councils end: at the ten priorities, when shown.
+  const loopTop = (r.priorities ?? r.restoration).top;
 
   if (y < r.thesis.top) {
     // Hero: the galaxy sits to the right of the headline. Scrolling pushes the camera
@@ -163,7 +165,7 @@ export function computeDirective(d: Directive) {
     d.scale = 1.15 - 0.25 * d.fracture;
     d.tilt = 0.5 + 0.25 * d.fracture;
     d.ring = 0.35 * (1 - d.fracture) + 0.65 * smoothstep(0.66, 0.76, t);
-  } else if (y < r.restoration.top) {
+  } else if (y < loopTop) {
     const c = sectionProgress("councils");
     // Sized to sit inside the centre column, between the council title and its programmes.
     d.scale = COUNCIL_SCALE;
@@ -197,11 +199,11 @@ export function computeDirective(d: Directive) {
     }
     // The last viewport before Part III has no text: the council form starts turning into
     // the closed loop here, so the gap shows a clean morph rather than a held form.
-    const e = (y - r.restoration.top) / vh;
+    const e = (y - loopTop) / vh;
     if (e > -1) toLoop(d, e);
   } else {
     // Parts III and IV scroll as reading pages over the closed loop.
-    toLoop(d, (y - r.restoration.top) / vh);
+    toLoop(d, (y - loopTop) / vh);
   }
 
   d.warp = Math.max(boundaryWarp(y, r.thesis.top, vh), boundaryWarp(y, r.councils.top, vh)) * WARP;

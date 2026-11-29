@@ -30,7 +30,7 @@ type Stop = {
 /** One entry per chapter of the briefing, in scroll order. */
 function getStops(): Stop[] {
   const r = frame.ranges;
-  if (!r.hero || !r.thesis || !r.councils || !r.restoration || !r.stewardships || !r.legal) return [];
+  if (!r.hero || !r.thesis || !r.councils || !r.priorities || !r.restoration || !r.stewardships || !r.legal) return [];
   const vh = frame.vh;
   return [
     { label: "01 / About GCI", start: 0, target: r.hero.top },
@@ -69,16 +69,21 @@ function getStops(): Stop[] {
       };
     }),
     {
-      label: "04 / Restoring nature",
-      start: r.restoration.top - vh * 0.5,
-      target: r.restoration.top + vh * 0.3 - 96,
+      label: "04 / Ten priorities",
+      start: r.priorities.top - vh * 0.5,
+      target: r.priorities.top + vh * 0.3 - 96,
     },
     {
-      label: "05 / Seven promises",
+      label: "05 / Restoring nature",
+      start: r.restoration.top - vh * 0.5,
+      target: r.restoration.top + 40,
+    },
+    {
+      label: "06 / Seven promises",
       start: r.stewardships.top - vh * 0.5,
       target: r.stewardships.top,
     },
-    { label: "06 / Rules & governance", start: r.legal.top - vh * 0.6, target: r.legal.top + vh * 0.3 },
+    { label: "07 / Rules & governance", start: r.legal.top - vh * 0.6, target: r.legal.top + vh * 0.3 },
   ];
 }
 

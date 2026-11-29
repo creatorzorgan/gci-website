@@ -175,12 +175,13 @@ function Lattice({ count }: { count: number }) {
       !!frame.ranges.thesis && frame.y > frame.ranges.thesis.top - frame.vh * 0.5;
     // Below 1280 px the councils are a stacked list over the form, so it is held back there too.
     const r = frame.ranges;
+    const councilsEnd = r.priorities ?? r.restoration;
     const stackedCouncils =
       frame.vw < 1280 &&
       !!r.councils &&
-      !!r.restoration &&
+      !!councilsEnd &&
       frame.y > r.councils.top - frame.vh * 0.5 &&
-      frame.y < r.restoration.top - frame.vh * 0.5;
+      frame.y < councilsEnd.top - frame.vh * 0.5;
     // Full strength while the carousel's clear window crosses the middle of the screen.
     const st = r.councilStage;
     const stageView =

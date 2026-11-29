@@ -30,7 +30,7 @@ export default function Legal() {
       className="legible relative bg-[linear-gradient(180deg,rgb(var(--ground)/0)_0%,rgb(var(--ground)/0.9)_18%,rgb(var(--ground)/0.96)_100%)] px-6 pt-[38vh] pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[60rem]">
-        <p className="label bullet text-titanium-dim">06 / Rules & governance</p>
+        <p className="label bullet text-titanium-dim">07 / Rules & governance</p>
         <h2 className="mt-5 font-classical font-medium uppercase text-[clamp(1.5rem,2.8vw,2.4rem)] leading-[1.14] tracking-[0.02em] text-titanium">
           The rules GCI <span className="text-gold-ink">is bound by.</span>
         </h2>

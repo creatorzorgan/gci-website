@@ -17,9 +17,10 @@ export const CHAPTERS = [
   { id: "hero", n: "01", label: "About GCI" },
   { id: "thesis", n: "02", label: "What we do" },
   { id: "councils", n: "03", label: "Six councils" },
-  { id: "restoration", n: "04", label: "Restoring nature" },
-  { id: "stewardships", n: "05", label: "Seven promises" },
-  { id: "legal", n: "06", label: "Rules & governance" },
+  { id: "priorities", n: "04", label: "Ten priorities" },
+  { id: "restoration", n: "05", label: "Restoring nature" },
+  { id: "stewardships", n: "06", label: "Seven promises" },
+  { id: "legal", n: "07", label: "Rules & governance" },
 ] as const;
 
 export type ChapterId = (typeof CHAPTERS)[number]["id"];
@@ -46,8 +47,10 @@ export function chapterY(id: ChapterId) {
     case "councils":
       if (frame.vw >= PINNED_COUNCILS_MIN_W) return sectionY("councils", COUNCILS_INTRO_FRAC * 0.4);
       return (r.councils?.top ?? 0) + 40;
+    case "priorities":
+      return (r.priorities?.top ?? 0) + vh * 0.3 - OFFSET;
     case "restoration":
-      return (r.restoration?.top ?? 0) + vh * 0.3 - OFFSET;
+      return (r.restoration?.top ?? 0) + 40;
     case "stewardships":
       return r.stewardships?.top ?? 0;
     case "legal":

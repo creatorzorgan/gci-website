@@ -15,6 +15,14 @@ export default function IndexDrawer() {
   const closeRef = useRef<HTMLButtonElement>(null);
   const [query, setQuery] = useState("");
   const [only, setOnly] = useState<number | null>(null);
+  // An initiative tag (#22 and so on) opens the drawer searched to that initiative.
+  const drawerQuery = useUI((s) => s.drawerQuery);
+  const [applied, setApplied] = useState("");
+  if (open && drawerQuery !== applied) {
+    setApplied(drawerQuery);
+    setQuery(drawerQuery);
+    setOnly(null);
+  }
 
   // Search names, plain lines and the charter's technical wording; filter by council.
   const shown = useMemo(() => {

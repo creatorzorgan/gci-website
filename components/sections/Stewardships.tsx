@@ -22,7 +22,7 @@ export default function Stewardships() {
     >
       <div className="mx-auto max-w-[78rem]">
         <Reveal className="max-w-[54rem]">
-          <p className="label bullet text-titanium-dim">05 / Seven promises</p>
+          <p className="label bullet text-titanium-dim">06 / Seven promises</p>
           <h2 className="mt-5 font-classical font-medium uppercase text-[clamp(1.35rem,2.6vw,2.4rem)] leading-[1.14] tracking-[0.02em] text-titanium">
             {stewardships.title}
           </h2>

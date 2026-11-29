@@ -3,10 +3,12 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useState, type PointerEvent, type ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
-import { restoration } from "@/content/briefing";
+import { pillars } from "@/content/addons";
+import { pad, restoration } from "@/content/briefing";
 import { useSectionRange } from "@/lib/hooks";
 import { Expandable } from "../ui/Disclose";
 import { CHECK_ICON, FLOW_ICON, GoldIcon, PRODUCT_ICON, SENSOR_ICON } from "../ui/icons";
+import { AddonCard } from "./addonBits";
 
 /** Fades a block up once as it enters the viewport. Reduced motion is handled by MotionConfig. */
 export function Reveal({ children, className, delay = 0 }: { children: ReactNode; className?: string; delay?: number }) {
@@ -160,8 +162,9 @@ function Matrix() {
 
 /**
  * Part III of the charter: Regenerative Planetary Restoration, Environmental Analyzer
- * Architecture & Check-and-Choke Points. Long reading, so it scrolls as a page; the
- * closed-loop form stays behind it.
+ * Architecture & Check-and-Choke Points. It opens with Kiran's fourteen restoration pillars
+ * (30 Nov add-on), then the charter text as before. Long reading, so it scrolls as a page;
+ * the closed-loop form stays behind it.
  */
 export default function Restoration() {
   const ref = useSectionRange<HTMLElement>("restoration");
@@ -172,24 +175,54 @@ export default function Restoration() {
       ref={ref}
       id="restoration"
       aria-label={restoration.title}
-      className="legible relative bg-[linear-gradient(180deg,rgb(var(--ground)/0)_0%,rgb(var(--ground)/0.82)_14%,rgb(var(--ground)/0.88)_100%)] px-6 pt-[30vh] pb-28 sm:px-10 lg:px-16"
+      className="legible relative bg-[linear-gradient(180deg,rgb(var(--ground)/0)_0%,rgb(var(--ground)/0.82)_14%,rgb(var(--ground)/0.88)_100%)] px-6 pt-28 pb-28 sm:px-10 lg:px-16"
     >
       <div className="mx-auto max-w-[78rem]">
         <Reveal className="max-w-[54rem]">
-          <p className="label bullet text-titanium-dim">04 / Restoring nature</p>
+          <p className="label bullet text-titanium-dim">05 / Restoring nature</p>
           <h2 className="mt-5 font-classical font-medium uppercase text-[clamp(1.35rem,2.6vw,2.4rem)] leading-[1.14] tracking-[0.02em] text-titanium">
             {restoration.title}
           </h2>
           <p className="mt-6 border-l border-gold/60 pl-4 font-display text-[clamp(1.15rem,1.7vw,1.45rem)] leading-[1.3] font-light text-titanium">
             {restoration.subtitle}
           </p>
-          <p className="mt-6 max-w-[46rem] text-[0.9375rem] leading-relaxed text-titanium-dim sm:text-[1rem]">
+        </Reveal>
+
+        {/* Kiran's fourteen restoration pillars open the section (Part III add-on, 30 Nov). */}
+        <div className="mt-16">
+          <Reveal className="scrim max-w-[54rem]">
+            <h3 className="font-display text-[clamp(1.3rem,2vw,1.75rem)] leading-[1.18] font-light text-titanium">
+              {pillars.title}
+            </h3>
+            <p className="label mt-2 text-gold-ink">{pillars.subtitle}</p>
+            <p className="mt-4 text-[0.9375rem] leading-relaxed text-titanium-dim sm:text-[1rem]">{pillars.intro}</p>
+          </Reveal>
+          <ol className="mt-8 grid gap-3 lg:grid-cols-2">
+            {pillars.items.map((p, i) => (
+              <li key={p.n}>
+                <Reveal delay={(i % 2) * 0.08} className="h-full">
+                  <AddonCard
+                    kicker={`Pillar ${pad(p.n)}`}
+                    title={p.name}
+                    body={p.body}
+                    refs={p.refs}
+                    verification={p.verification}
+                  />
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        {/* The charter's Part III text, as before. */}
+        <Reveal className="mt-20 max-w-[54rem]">
+          <p className="max-w-[46rem] text-[0.9375rem] leading-relaxed text-titanium-dim sm:text-[1rem]">
             {restoration.preface}
           </p>
         </Reveal>
 
         {/* 1. Analyzer stack */}
-        <div className="mt-20">
+        <div className="mt-12">
           <Heading n={analyzers.n} title={analyzers.title} intro={analyzers.intro} />
           <div className="mt-8 grid gap-3 lg:grid-cols-3">
             {analyzers.groups.map((g, i) => (

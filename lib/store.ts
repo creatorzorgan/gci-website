@@ -3,7 +3,15 @@ import { create } from "zustand";
 import type { Theme, ThemeChoice } from "./theme";
 import { councils, divisionCount, divisions, firstDivision } from "@/content/briefing";
 
-export type SectionId = "hero" | "thesis" | "councils" | "councilStage" | "restoration" | "stewardships" | "legal";
+export type SectionId =
+  | "hero"
+  | "thesis"
+  | "councils"
+  | "councilStage"
+  | "priorities"
+  | "restoration"
+  | "stewardships"
+  | "legal";
 
 export type Tier = "high" | "mid" | "low";
 
@@ -111,6 +119,9 @@ type UIState = {
   setSelected: (division: number, row: number) => void;
   drawerOpen: boolean;
   setDrawerOpen: (v: boolean) => void;
+  /** Search text the initiatives drawer opens with (set by an initiative tag such as #22). */
+  drawerQuery: string;
+  openInitiative: (name: string) => void;
   /** "Request a briefing" dialog, optionally opened for one topic (a council name). */
   briefingOpen: boolean;
   briefingTopic: string | null;
@@ -149,7 +160,9 @@ export const useUI = create<UIState>((set) => ({
       return { selected };
     }),
   drawerOpen: false,
-  setDrawerOpen: (drawerOpen) => set({ drawerOpen }),
+  setDrawerOpen: (drawerOpen) => set(drawerOpen ? { drawerOpen } : { drawerOpen, drawerQuery: "" }),
+  drawerQuery: "",
+  openInitiative: (name) => set({ drawerOpen: true, drawerQuery: name, menuOpen: false }),
   briefingOpen: false,
   briefingTopic: null,
   openBriefing: (topic = null) => set({ briefingOpen: true, briefingTopic: topic, menuOpen: false, drawerOpen: false }),

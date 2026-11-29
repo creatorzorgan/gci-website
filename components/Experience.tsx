@@ -11,6 +11,7 @@ import Gate from "./sections/Gate";
 import Hero from "./sections/Hero";
 import Closing from "./sections/Closing";
 import Legal from "./sections/Legal";
+import Priorities from "./sections/Priorities";
 import Restoration from "./sections/Restoration";
 import Stewardships from "./sections/Stewardships";
 import Thesis from "./sections/Thesis";
@@ -96,6 +97,7 @@ export default function Experience() {
           <Hero />
           <Thesis />
           <Councils />
+          <Priorities />
           <Restoration />
           <Stewardships />
           <Closing />
