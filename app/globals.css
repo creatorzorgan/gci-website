@@ -58,25 +58,18 @@
   color-scheme: light;
 }
 
-/* Navy islands: cards keep the dark palette inside, in light mode too. */
+/* Light cards: white paper with a hairline edge and a soft lift, so the light page reads as
+   one surface instead of navy patches. Unlayered, so it wins over bg utilities on .island. */
 :root[data-theme="light"] .panel,
 :root[data-theme="light"] .island {
-  --ground: 10 16 30;
-  --halo: 10 16 30;
-  --color-obsidian: #0a101e;
-  --color-carbon: #151e2f;
-  --color-graphite: #192134;
-  --color-hairline: rgb(224 231 241 / 0.1);
-  --color-hairline-strong: rgb(224 231 241 / 0.2);
-  --color-titanium: #e0e7f1;
-  --color-titanium-dim: #aab5c6;
-  --color-steel: #8593a8;
-  --color-gold: #c9a54a;
-  --color-gold-light: #e6cc80;
-  --color-gold-ink: #d8bc66;
-  --color-gold-bright: #d8bc66;
+  --halo: 255 255 255;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.94), rgb(247 249 252 / 0.96));
+  border: 1px solid var(--color-hairline-strong);
+  box-shadow:
+    0 1px 2px rgb(10 16 30 / 0.05),
+    0 10px 28px -16px rgb(10 16 30 / 0.28);
   color: var(--color-titanium);
-  /* Solid navy behind the text already; a halo computed for the platinum page would blur it. */
+  /* Solid card behind the text already; the page halo would only blur it. */
   text-shadow: none;
 }
 

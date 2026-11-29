@@ -126,6 +126,9 @@ export default function Chrome() {
       className={cleared ? "" : "pointer-events-none"}
       inert={!cleared}
     >
+      {/* Margins outside the frame stay clear, so scrolling text never peeks past the bars. */}
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 top-0 z-30 h-3 bg-obsidian" />
+      <div aria-hidden className="pointer-events-none fixed inset-x-0 bottom-0 z-30 h-3 bg-obsidian" />
       {/* Frame */}
       <div aria-hidden className="pointer-events-none fixed inset-3 z-20 border border-hairline">
         <span className="absolute -top-px -left-px h-2.5 w-2.5 border-t border-l border-gold/70" />
@@ -134,7 +137,7 @@ export default function Chrome() {
         <span className="absolute -right-px -bottom-px h-2.5 w-2.5 border-r border-b border-gold/70" />
       </div>
 
-      <header className="fixed inset-x-3 top-3 z-30 flex h-14 items-center justify-between gap-4 border-b border-hairline bg-[rgb(var(--ground)/0.96)] px-4 sm:px-6">
+      <header className="fixed inset-x-3 top-3 z-30 flex h-14 items-center justify-between gap-4 border-b border-hairline bg-obsidian px-4 sm:px-6">
         <div className="flex min-w-0 items-center gap-3 sm:gap-4">
         <button
           type="button"
@@ -191,7 +194,7 @@ export default function Chrome() {
 
       <nav
         aria-label="Briefing chapters"
-        className="fixed inset-x-3 bottom-3 z-30 grid h-14 grid-cols-[1fr_auto] items-center gap-3 border-t border-hairline bg-[rgb(var(--ground)/0.96)] px-3 sm:px-6 md:grid-cols-[1fr_auto_1fr]"
+        className="fixed inset-x-3 bottom-3 z-30 grid h-14 grid-cols-[1fr_auto] items-center gap-3 border-t border-hairline bg-obsidian px-3 sm:px-6 md:grid-cols-[1fr_auto_1fr]"
       >
         {/* Phones: the briefing request lives here, always one thumb away. */}
         <button
