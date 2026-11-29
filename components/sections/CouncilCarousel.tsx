@@ -3,6 +3,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useRef } from "react";
 import { councilInitiativeCount, councils, pad } from "@/content/briefing";
+import { useSectionRange } from "@/lib/hooks";
 import { useUI } from "@/lib/store";
 import { Disclose } from "../ui/Disclose";
 import { COUNCIL_ICON, GoldIcon } from "../ui/icons";
@@ -17,6 +18,7 @@ export default function CouncilCarousel() {
   const select = useUI((s) => s.setStackedCouncil);
   const openBriefing = useUI((s) => s.openBriefing);
   const rail = useRef<HTMLDivElement>(null);
+  const stage = useSectionRange<HTMLDivElement>("councilStage");
   const c = councils[selected];
 
   // Keep the selected card in view, however it was chosen (tap, menu, index or a shared link).
@@ -66,6 +68,13 @@ export default function CouncilCarousel() {
             </button>
           );
         })}
+      </div>
+
+      {/* A clear window onto the 3D form of the picked council, which sits centre-screen behind it. */}
+      <div ref={stage} aria-hidden className="pointer-events-none relative h-[52svh] min-h-[17rem]">
+        <p className="label absolute inset-x-0 bottom-2 text-center text-titanium-dim">
+          Form {pad(selected + 1)} / {pad(councils.length)} · {c.form}
+        </p>
       </div>
 
       <AnimatePresence mode="wait" initial={false}>

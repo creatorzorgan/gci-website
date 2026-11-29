@@ -89,6 +89,9 @@
 html {
   background: var(--color-obsidian);
   color-scheme: dark;
+  /* Clipping here too keeps text halos (.scrim) from widening the page on phones;
+     with only body clipped, mobile browsers still lay the page out wider. */
+  overflow-x: clip;
 }
 
 :root[data-theme="light"] {

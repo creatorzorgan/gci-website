@@ -3,12 +3,39 @@ import {
   COUNCIL_MORPH_VH,
   COUNCILS_INTRO_FRAC,
   COUNCILS_PIN_VH,
+  PINNED_COUNCILS_MIN_W,
   clamp01,
   councilSpan,
   frame,
   sectionProgress,
   smoothstep,
+  useUI,
 } from "./store";
+
+/** Below 1280 px the form follows the council picked in the carousel, morphing on a change. */
+const stacked = { prev: 0, cur: 0, since: 0 };
+const STACKED_MORPH_MS = 900;
+
+function stackedCouncilForm(d: Directive, y: number, top: number, vh: number) {
+  const pick = useUI.getState().stackedCouncil;
+  const now = performance.now();
+  if (pick !== stacked.cur) {
+    stacked.prev = stacked.cur;
+    stacked.cur = pick;
+    stacked.since = now;
+  }
+  // Out of the galaxy into the picked council over the first viewport of the section.
+  const enter = smoothstep(-0.4, 0.5, (y - top) / vh);
+  if (enter < 1) {
+    d.from = 0;
+    d.to = stacked.cur + 1;
+    d.mix = enter;
+    return;
+  }
+  d.from = stacked.prev + 1;
+  d.to = stacked.cur + 1;
+  d.mix = smoothstep(0, 1, (now - stacked.since) / STACKED_MORPH_MS);
+}
 
 /**
  * What the particle lattice should be doing at the current scroll position.
@@ -140,7 +167,9 @@ export function computeDirective(d: Directive) {
     const c = sectionProgress("councils");
     // Sized to sit inside the centre column, between the council title and its programmes.
     d.scale = COUNCIL_SCALE;
-    if (c < COUNCILS_INTRO_FRAC) {
+    if (frame.vw < PINNED_COUNCILS_MIN_W) {
+      stackedCouncilForm(d, y, r.councils.top, vh);
+    } else if (c < COUNCILS_INTRO_FRAC) {
       // The camera dives into one arm of the galaxy and it resolves into Council I.
       d.from = 0;
       d.to = 1;

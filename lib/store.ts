@@ -3,7 +3,7 @@ import { create } from "zustand";
 import type { Theme, ThemeChoice } from "./theme";
 import { councils, divisionCount, divisions, firstDivision } from "@/content/briefing";
 
-export type SectionId = "hero" | "thesis" | "councils" | "restoration" | "stewardships" | "legal";
+export type SectionId = "hero" | "thesis" | "councils" | "councilStage" | "restoration" | "stewardships" | "legal";
 
 export type Tier = "high" | "mid" | "low";
 

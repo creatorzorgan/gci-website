@@ -7,7 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 import { computeDirective, createDirective } from "@/lib/directive";
 import { TIERS } from "@/lib/quality";
-import { frame, useUI } from "@/lib/store";
+import { frame, smoothstep, useUI } from "@/lib/store";
 import { latticeVertex, pointFragment, ringFragment, ringVertex } from "./shaders";
 import { buildLatticeGeometry, buildLobeGeometry } from "./shapes";
 
@@ -179,7 +179,19 @@ function Lattice({ count }: { count: number }) {
       !!r.restoration &&
       frame.y > r.councils.top - frame.vh * 0.5 &&
       frame.y < r.restoration.top - frame.vh * 0.5;
-    const held = narrow ? (pastHero ? 0.26 : 0.8) : stackedCouncils ? 0.45 : 1;
+    // Full strength while the carousel's clear window crosses the middle of the screen.
+    const st = r.councilStage;
+    const stageView =
+      frame.vw < 1280 && st && st.height > 0
+        ? 1 -
+          smoothstep(
+            0.35,
+            1,
+            Math.abs(st.top + st.height / 2 - (frame.y + frame.vh / 2)) / (st.height / 2 + frame.vh * 0.15),
+          )
+        : 0;
+    const base = narrow ? (pastHero ? 0.26 : 0.8) : stackedCouncils ? 0.45 : 1;
+    const held = base + (1 - base) * stageView;
     const bright = s.bright * held * (0.28 + 0.72 * s.boot);
 
     u.uTime.value += dt * (1 - calm * 0.85);
