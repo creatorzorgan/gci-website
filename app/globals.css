@@ -58,6 +58,11 @@
   color-scheme: light;
 }
 
+/* The gold emblem's pale highlights vanish on platinum; deepen the brush in light mode. */
+:root[data-theme="light"] .emblem {
+  filter: brightness(0.72) saturate(1.25) contrast(1.15);
+}
+
 /* Light cards: white paper with a hairline edge and a soft lift, so the light page reads as
    one surface instead of navy patches. Unlayered, so it wins over bg utilities on .island. */
 :root[data-theme="light"] .panel,

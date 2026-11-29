@@ -81,10 +81,10 @@ export function GciMark({
 }
 
 /**
- * The GCI emblem (yalis, flame arch, kalasams, lotus medallion, kolam plinth) and its compact
- * mark, the lotus medallion. Gold on transparent, from the internal brand book.
+ * The GCI emblem (two Bengal tigers, flame arch, kalasams, lotus medallion, kolam plinth) and
+ * its compact mark, the lotus medallion. Gold on transparent, from the internal brand book.
  */
-const EMBLEM_RATIO = 1707 / 1612;
+const EMBLEM_RATIO = 2011 / 1973;
 
 export function GciShield({ size = 30, className = "" }: { size?: number; className?: string }) {
   return (
@@ -102,7 +102,7 @@ export function GciSeal({ size = 64, className = "" }: { size?: number; classNam
       aria-hidden
       width={size}
       height={Math.round(size * EMBLEM_RATIO)}
-      className={`h-auto ${className}`}
+      className={`emblem h-auto ${className}`}
     />
   );
 }
