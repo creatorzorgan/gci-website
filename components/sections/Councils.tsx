@@ -383,7 +383,7 @@ export default function Councils() {
                   onClick={() => setDrawerOpen(true)}
                   className="label border-b border-hairline-strong pb-1 text-titanium-dim transition-colors hover:text-gold-bright"
                 >
-                  All initiatives
+                  Initiatives
                 </button>
               </div>
               <AnimatePresence mode="wait" initial={false}>

@@ -131,39 +131,6 @@ export const pointFragment = /* glsl */ `
   }
 `;
 
-export const threadVertex = /* glsl */ `
-  uniform float uTime;
-  uniform float uSize;
-  uniform float uPixelRatio;
-  uniform float uBright;
-  uniform float uSpread;
-
-  attribute vec2 aSeed;
-
-  varying float vAlpha;
-  varying vec3 vColor;
-
-  void main() {
-    // Particles flow down a gently swaying vertical strand through the centre of the form.
-    float t = fract(aSeed.x + uTime * (0.018 + aSeed.y * 0.02));
-    float y = (t - 0.5) * 11.0;
-    float sway = 0.1 + uSpread * 0.9;
-    vec3 p = vec3(
-      sin(y * 0.9 + uTime * 0.25) * sway + (aSeed.y - 0.5) * 0.035,
-      y,
-      cos(y * 0.7 + uTime * 0.2) * sway + (aSeed.x - 0.5) * 0.035
-    );
-
-    vec4 mv = modelViewMatrix * vec4(p, 1.0);
-    gl_Position = projectionMatrix * mv;
-    gl_PointSize = uSize * (0.5 + aSeed.y) * uPixelRatio / max(0.5, -mv.z);
-
-    vColor = vec3(0.847, 0.737, 0.400);
-    float ends = smoothstep(0.0, 0.12, t) * smoothstep(1.0, 0.88, t);
-    vAlpha = uBright * ends * (0.35 + 0.65 * aSeed.x);
-  }
-`;
-
 /** Eclipse ring at the core: a thin bright annulus with a soft halo, always facing the camera. */
 export const ringVertex = /* glsl */ `
   varying vec2 vUv;

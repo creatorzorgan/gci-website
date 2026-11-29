@@ -153,9 +153,9 @@ export default function Sidebar() {
                   setOpen(false);
                   setDrawerOpen(true);
                 }}
-                className="label min-h-11 w-full border border-gold/60 px-4 py-3 text-left text-gold-ink transition-colors hover:border-gold hover:bg-gold/10"
+                className="label min-h-11 w-full border border-gold/60 bg-carbon px-4 py-3 text-left text-gold-ink transition-colors hover:border-gold hover:bg-graphite"
               >
-                All initiatives <span className="ml-1.5 opacity-70">/{initiativeCount}</span>
+                Initiatives <span className="ml-1.5 opacity-70">/{initiativeCount}</span>
               </button>
               <button
                 type="button"

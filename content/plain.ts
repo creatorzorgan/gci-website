@@ -9,7 +9,8 @@
  * House style: British spelling, sentence case, short sentences, no em dashes.
  */
 
-export type SiteInitiative = { n: number; name: string; line: string };
+/** `detail` replaces the charter's technical text; "" hides it. */
+export type SiteInitiative = { n: number; name: string; line: string; detail?: string };
 export type SiteDivision = { code: string; name: string; items: readonly SiteInitiative[] };
 export type SiteCouncil = {
   numeral: string;
@@ -84,7 +85,7 @@ export const councils: readonly SiteCouncil[] = [
         items: [
           { n: 1, name: "Superconducting cables", line: "Zero-loss tapes and cables for the grid, compact fusion and maglev." },
           { n: 2, name: "Heat-free conductors", line: "Electronics and supercomputers that waste no power as heat." },
-          { n: 3, name: "Chips printed in India", line: "Sub-5nm chips made at home, without $350M imported lithography tools." },
+          { n: 3, name: "Chips printed in India", line: "Chips below 5nm, printed here at home.", detail: "" },
           { n: 4, name: "Atomic-layer films", line: "Gallium nitride for radar, micro-LED screens and fast chargers, with less toxic waste." },
           { n: 5, name: "Diamond quantum sensors", line: "Room-temperature sensors for wafer testing and portable heart and brain scanners." },
           { n: 6, name: "Robotic materials labs", line: "Self-driving labs inventing magnets and batteries free of rare earths and cobalt." },

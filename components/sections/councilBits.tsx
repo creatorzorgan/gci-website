@@ -5,6 +5,7 @@ import { useState } from "react";
 
 /** The charter's own technical wording, one tap away for readers who want it. */
 export function TechDetail({ text, className = "" }: { text: string; className?: string }) {
+  if (!text) return null;
   return (
     <details className={`group ${className}`}>
       <summary className="label cursor-pointer list-none text-gold-ink [&::-webkit-details-marker]:hidden">

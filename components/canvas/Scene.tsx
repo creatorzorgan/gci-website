@@ -8,8 +8,8 @@ import * as THREE from "three";
 import { computeDirective, createDirective } from "@/lib/directive";
 import { TIERS } from "@/lib/quality";
 import { frame, useUI } from "@/lib/store";
-import { latticeVertex, pointFragment, ringFragment, ringVertex, threadVertex } from "./shaders";
-import { buildLatticeGeometry, buildLobeGeometry, buildThreadGeometry } from "./shapes";
+import { latticeVertex, pointFragment, ringFragment, ringVertex } from "./shaders";
+import { buildLatticeGeometry, buildLobeGeometry } from "./shapes";
 
 function damp(current: number, target: number, lambda: number, dt: number) {
   return current + (target - current) * (1 - Math.exp(-lambda * dt));
@@ -36,7 +36,6 @@ function Lattice({ count }: { count: number }) {
   const themeRef = useRef<string>("");
 
   const geometry = useMemo(() => buildLatticeGeometry(count), [count]);
-  const threadGeometry = useMemo(() => buildThreadGeometry(Math.round(count / 28)), [count]);
 
   const material = useMemo(
     () =>
@@ -62,27 +61,6 @@ function Lattice({ count }: { count: number }) {
           uRot: { value: 0 },
           uFrom: { value: 0 },
           uTo: { value: 0 },
-          uLight: { value: 0 },
-        },
-      }),
-    [],
-  );
-
-  const threadMaterial = useMemo(
-    () =>
-      new THREE.ShaderMaterial({
-        vertexShader: threadVertex,
-        fragmentShader: pointFragment,
-        transparent: true,
-        depthWrite: false,
-        depthTest: false,
-        blending: THREE.AdditiveBlending,
-        uniforms: {
-          uTime: { value: 0 },
-          uSize: { value: 17 },
-          uPixelRatio: { value: 1 },
-          uBright: { value: 0 },
-          uSpread: { value: 0 },
           uLight: { value: 0 },
         },
       }),
@@ -173,12 +151,11 @@ function Lattice({ count }: { count: number }) {
     if (themeRef.current !== ui.theme) {
       themeRef.current = ui.theme;
       const blend = light ? THREE.NormalBlending : THREE.AdditiveBlending;
-      for (const m of [material, threadMaterial, ringMaterial, outerMaterial, innerMaterial]) {
+      for (const m of [material, ringMaterial, outerMaterial, innerMaterial]) {
         m.blending = blend;
         m.needsUpdate = true;
       }
       material.uniforms.uLight.value = light ? 1 : 0;
-      threadMaterial.uniforms.uLight.value = light ? 1 : 0;
       ringMaterial.uniforms.uLight.value = light ? 1 : 0;
       outerMaterial.color.set(light ? "#B18C36" : "#C9A54A");
       innerMaterial.color.set(light ? "#192134" : "#E6CC80");
@@ -218,12 +195,6 @@ function Lattice({ count }: { count: number }) {
     u.uBright.value = bright;
     u.uRot.value = rot;
     u.uPixelRatio.value = gl.getPixelRatio();
-
-    const tu = threadMaterial.uniforms;
-    tu.uTime.value = u.uTime.value;
-    tu.uPixelRatio.value = u.uPixelRatio.value;
-    tu.uBright.value = s.boot * (0.55 + 0.35 * s.bright) * (1 - directive.collapse) * (1 - directive.warp);
-    tu.uSpread.value = s.fracture * 0.5 + directive.warp;
 
     const g = group.current;
     if (!g) return;
@@ -292,7 +263,6 @@ function Lattice({ count }: { count: number }) {
         </mesh>
       </Billboard>
       <points geometry={geometry} material={material} frustumCulled={false} />
-      <points geometry={threadGeometry} material={threadMaterial} frustumCulled={false} />
     </group>
   );
 }

@@ -447,19 +447,3 @@ export function buildLatticeGeometry(count: number) {
   geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 12);
   return geometry;
 }
-
-/** The gold thread: a strand of particles that runs through every section. */
-export function buildThreadGeometry(count: number) {
-  const geometry = new THREE.BufferGeometry();
-  const positions = new Float32Array(count * 3);
-  const seeds = new Float32Array(count * 2);
-  const r = mulberry32(909);
-  for (let i = 0; i < count; i++) {
-    seeds[i * 2] = r();
-    seeds[i * 2 + 1] = r();
-  }
-  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3));
-  geometry.setAttribute("aSeed", new THREE.BufferAttribute(seeds, 2));
-  geometry.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 12);
-  return geometry;
-}

@@ -75,7 +75,7 @@ export default function IndexDrawer() {
           >
             <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-hairline bg-carbon px-6 py-5 sm:px-9">
               <div>
-                <p className="label bullet text-titanium-dim">All initiatives</p>
+                <p className="label bullet text-titanium-dim">Initiatives</p>
                 <p className="label mt-1.5">
                   <span className="text-gold-ink">{initiativeCount}</span> initiatives ·{" "}
                   <span className="text-gold-ink">{divisions.length}</span> programmes ·{" "}

@@ -70,7 +70,7 @@ export const councils: Council[] = charter.councils.map((c, k) => ({
     title: plainDivision.get(d.code) ?? d.title,
     initiatives: d.initiatives.map((i) => {
       const p = plainItem.get(i.n);
-      return { n: i.n, name: p?.name ?? i.name, body: p?.line ?? i.body, detail: i.body };
+      return { n: i.n, name: p?.name ?? i.name, body: p?.line ?? i.body, detail: p?.detail ?? i.body };
     }),
   })),
 }));
@@ -218,7 +218,7 @@ export const restoration = {
       { name: "Water clarifiers", body: "Turn murky water clear, leaving only safe material for the soil." },
       { name: "Oxygen and nanobubbles", body: "Break down dyes and medicine residues, and bring dead lakes back within hours." },
       { name: "Metal catchers", body: "Pull chromium and lead out of factory waste water and send them back to industry." },
-      { name: "Contained enzymes", body: "Digest oil spills and sewer blockages without harming fish." },
+      { name: "Contained enzymes", body: "Digest oil spills and sewer blockages without harming aquatic life." },
     ],
   },
   mandates: {

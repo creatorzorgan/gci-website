@@ -175,12 +175,9 @@ export default function Chrome() {
           <button
             type="button"
             onClick={() => setDrawerOpen(true)}
-            className="label min-h-11 border border-gold/60 px-3.5 py-2.5 text-gold-ink transition-colors hover:border-gold hover:bg-gold/10 sm:px-4"
+            className="label min-h-11 border border-gold/60 bg-carbon px-3.5 py-2.5 text-gold-ink transition-colors hover:border-gold hover:bg-graphite sm:px-4"
           >
-            <span className="sm:hidden">All {initiativeCount}</span>
-            <span className="hidden sm:inline">
-              All initiatives <span className="ml-1 opacity-70">/{initiativeCount}</span>
-            </span>
+            Initiatives <span className="ml-1 opacity-70 max-[389px]:hidden">/{initiativeCount}</span>
           </button>
           <button
             type="button"
