@@ -66,7 +66,7 @@ export default function Hero() {
               from={0}
               to={0.46}
               className="block"
-              color="#D8BC66"
+              color="#ECD08A"
               cursor="#E0E7F1"
             />
             <TypeOn

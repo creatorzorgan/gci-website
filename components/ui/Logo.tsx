@@ -27,9 +27,9 @@ function Lobes({ stroke, width }: { stroke: string; width: number }) {
 
 export function GciMark({
   size = 28,
-  lobe = "#D8BC66",
+  lobe = "#ECD08A",
   disc = "#E0E7F1",
-  core = "#D8BC66",
+  core = "#ECD08A",
   className,
 }: {
   size?: number;
@@ -89,7 +89,7 @@ const EMBLEM_RATIO = 2011 / 1973;
 export function GciShield({ size = 30, className = "" }: { size?: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src="/brand/gci-medallion.webp" alt="" aria-hidden width={size} height={size} className={className} />
+    <img src="/brand/gci-medallion.webp" alt="" aria-hidden width={size} height={size} className={`emblem ${className}`} />
   );
 }
 

@@ -100,7 +100,7 @@ export function GalaxyLabels() {
               <polyline
                 points={`0,0 ${label.dx},${label.dy} ${label.dx + run},${label.dy}`}
                 fill="none"
-                stroke="rgb(224 231 241 / 0.55)"
+                stroke="var(--color-gold)"
                 strokeWidth="1"
               />
             </svg>

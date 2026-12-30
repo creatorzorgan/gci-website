@@ -74,7 +74,7 @@ function Lattice({ count }: { count: number }) {
   const outerMaterial = useMemo(
     () =>
       new THREE.LineBasicMaterial({
-        color: new THREE.Color("#C9A54A"),
+        color: new THREE.Color("#DDB962"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -86,7 +86,7 @@ function Lattice({ count }: { count: number }) {
   const innerMaterial = useMemo(
     () =>
       new THREE.LineBasicMaterial({
-        color: new THREE.Color("#E6CC80"),
+        color: new THREE.Color("#F3DFA6"),
         transparent: true,
         opacity: 0,
         depthWrite: false,
@@ -147,7 +147,7 @@ function Lattice({ count }: { count: number }) {
     s.px = damp(s.px, frame.pointerX, 3, dt);
     s.py = damp(s.py, frame.pointerY, 3, dt);
 
-    // Theme: additive glow on navy, normal drawing on platinum.
+    // Theme: additive glow on navy, normal drawing on the bright page.
     const light = ui.theme === "light";
     if (themeRef.current !== ui.theme) {
       themeRef.current = ui.theme;
@@ -158,10 +158,11 @@ function Lattice({ count }: { count: number }) {
       }
       material.uniforms.uLight.value = light ? 1 : 0;
       ringMaterial.uniforms.uLight.value = light ? 1 : 0;
-      // Light mode keeps one rule: gold for the galaxy, blueprint blue for all line work.
-      outerMaterial.color.set(light ? "#1E3F65" : "#C9A54A");
-      innerMaterial.color.set(light ? "#1E3F65" : "#E6CC80");
-      gl.setClearColor(light ? "#E0E7F1" : "#0A101E", 1);
+      // Bright mode is white and gold: every form is drawn in gold, never blue or black.
+      outerMaterial.color.set(light ? "#A98434" : "#DDB962");
+      innerMaterial.color.set(light ? "#C39A44" : "#F3DFA6");
+      const paper = document.documentElement.dataset.bright === "white" ? "#FFFFFF" : "#F5EFE3";
+      gl.setClearColor(light ? paper : "#0A101E", 1);
     }
 
     const calm = ui.reducedMotion ? 1 : 0;
@@ -229,8 +230,8 @@ function Lattice({ count }: { count: number }) {
     const galaxy =
       gm * gm * (1 - s.fracture) * (1 - directive.collapse) * (1 - directive.warp) * s.boot;
     // On phones the lobes cross the hero text; keep them as a faint outline there.
-    // Thin blue lines need more presence on the platinum page than gold needs on navy.
-    const lobeLevel = (narrow ? 0.45 : 1) * (ui.theme === "light" ? 1.6 : 1);
+    // Thin gold lines need more presence on the bright page than gold needs on navy.
+    const lobeLevel = (narrow ? 0.45 : 1) * (ui.theme === "light" ? 2.6 : 1);
     outerMaterial.opacity = galaxy * 0.24 * lobeLevel * Math.min(1, s.bright * 1.2);
     innerMaterial.opacity = galaxy * 0.15 * lobeLevel * Math.min(1, s.bright * 1.2);
     ringMaterial.uniforms.uOpacity.value = galaxy * s.ring;
@@ -305,7 +306,7 @@ export default function Scene() {
         onFallback={() => setDpr(1)}
       />
       <Lattice count={config.particles} />
-      {/* Glow and vignette suit the navy night; on platinum they would wash the page out. */}
+      {/* Glow and vignette suit the navy night; on the bright page they would wash the page out. */}
       {config.post && !light && (
         <EffectComposer multisampling={0}>
           <Bloom intensity={0.55} luminanceThreshold={0.18} luminanceSmoothing={0.6} mipmapBlur />

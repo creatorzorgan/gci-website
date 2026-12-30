@@ -28,11 +28,11 @@ export const latticeVertex = /* glsl */ `
   varying float vAlpha;
   varying vec3 vColor;
 
-  const vec3 GOLD = vec3(0.847, 0.737, 0.400);
+  const vec3 GOLD = vec3(0.925, 0.745, 0.400);
   const vec3 TITANIUM = vec3(0.878, 0.906, 0.945);
   // Cool platinum-blue edge, in key with the navy palette.
   const vec3 CYAN = vec3(0.353, 0.412, 0.502); // steel #5A6980
-  const vec3 CREAM = vec3(0.902, 0.800, 0.502);
+  const vec3 CREAM = vec3(0.965, 0.850, 0.590);
 
   vec3 target(int i) {
     if (i == 1) return aT1;
@@ -122,15 +122,13 @@ export const pointFragment = /* glsl */ `
     a *= a;
     vec3 c = vColor;
     if (uLight > 0.5) {
-      // Light theme: drawn normally on platinum, so glowing gold and platinum become
-      // deep gold and navy points (his palette), a little firmer so they read.
+      // Bright theme: drawn normally on the page, so the glow becomes two golds. Structure in
+      // deep gold, warm points in polished gold; the core stays richer than the edge.
       float sat = max(max(c.r, c.g), c.b) - min(min(c.r, c.g), c.b);
-      // The closed loop is line work, so its ink is blueprint blue: #26568F, the brighter end of
-      // #1E3F65, so the thin dots still read as blue rather than grey.
-      vec3 ink = mix(vec3(0.098, 0.129, 0.204), vec3(0.149, 0.337, 0.561), uLoop);
-      // On the loop only the true gold motes stay gold; warm-tinted points take the blue ink.
-      float warm = smoothstep(mix(0.12, 0.34, uLoop), mix(0.3, 0.46, uLoop), sat);
-      c = mix(ink, vec3(0.694, 0.549, 0.212), warm);
+      float warm = smoothstep(0.12, 0.34, sat);
+      vec3 deep = vec3(0.545, 0.404, 0.133);
+      vec3 polished = mix(vec3(0.796, 0.612, 0.243), vec3(0.690, 0.506, 0.169), smoothstep(0.38, 0.54, sat));
+      c = mix(deep, polished, warm);
       a = smoothstep(0.5, 0.15, d) * (1.0 + 1.1 * uLoop);
     }
     gl_FragColor = vec4(c, a * vAlpha);
@@ -159,7 +157,7 @@ export const ringFragment = /* glsl */ `
     float corona = smoothstep(1.0, 0.42, d) * step(0.42, d) * 0.08;
     float shimmer = 0.92 + 0.08 * sin(uTime * 1.3 + atan(vUv.y - 0.5, vUv.x - 0.5) * 6.0);
     vec3 color = mix(vec3(0.88, 0.70, 0.36), vec3(1.0, 0.94, 0.82), ring);
-    if (uLight > 0.5) color = vec3(0.694, 0.549, 0.212);
+    if (uLight > 0.5) color = vec3(0.796, 0.612, 0.243);
     gl_FragColor = vec4(color, (ring + halo + corona) * shimmer * uOpacity);
   }
 `;

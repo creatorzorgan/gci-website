@@ -4,9 +4,9 @@ import { motion, useTransform, type MotionValue } from "motion/react";
 import { useEffect, useMemo, useState } from "react";
 import { useUI } from "@/lib/store";
 
-const GOLD = "#D8BC66";
-const TEXT_LIGHT = "#0A101E";
-const ACCENT_LIGHT = "#1E3F65";
+const GOLD = "#ECD08A";
+const TEXT_LIGHT = "#0F1E36";
+const ACCENT_LIGHT = "#8F6A1E";
 
 function Char({
   ch,
@@ -54,7 +54,7 @@ export function TypeOn({
   /** Colour of the newest letter while typing. */
   cursor?: string;
 }) {
-  // Light theme: navy text, blueprint-blue accent (gold text cannot be read on platinum).
+  // Light theme: navy text with a deep gold accent.
   const light = useUI((s) => s.theme === "light");
   const ink = light ? (color === GOLD ? ACCENT_LIGHT : TEXT_LIGHT) : color;
   const caret = light ? ACCENT_LIGHT : cursor;

@@ -14,11 +14,11 @@
   --color-titanium-dim: #aab5c6; /* platinum at 75%: reading text */
   --color-steel: #8593a8; /* steel, lifted for small text (5.8:1) */
   --color-steel-deep: #5a6980; /* Steel: secondary buttons, quiet lines */
-  --color-gold: #c9a54a; /* Brushed Gold: fills, lines, the seal */
-  --color-gold-ink: #d8bc66; /* gold text, light end of the brush */
-  --color-gold-bright: #d8bc66;
-  --color-gold-light: #e6cc80; /* hover */
-  --color-gold-deep: #b18c36; /* dark end of the brush */
+  --color-gold: #ddb962; /* Polished Gold: fills, lines, the seal */
+  --color-gold-ink: #ecd08a; /* gold text, light end of the brush */
+  --color-gold-bright: #ecd08a;
+  --color-gold-light: #f3dfa6; /* hover */
+  --color-gold-deep: #b8903f; /* dark end of the brush */
 
   --font-display: var(--font-cinzel), "Trajan Pro", ui-serif, Georgia, serif;
   --font-classical: var(--font-cinzel), "Trajan Pro", ui-serif, Georgia, serif;
@@ -30,37 +30,63 @@
 
 /* Theme. Dark is the brand default; light follows the visitor's device or their own choice
    (set on <html data-theme> before first paint, see app/layout.tsx). Light mode uses his
-   palette on platinum: navy text, blueprint-blue accents, gold kept for fills, lines and icons
-   (gold text on platinum is unreadable). Cards stay navy islands in both themes. */
+   white and gold (30 Dec 2026): navy reading text, deep gold accents, polished gold fills.
+   Two candidates, picked by <html data-bright>: "cream" (the LinkedIn banner) and "white".
+   Preview with ?bright=cream or ?bright=white; delete the loser once Kiran chooses. */
 @custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 :root {
+  --grid: rgb(30 63 101 / 0.35); /* footer blueprint grid */
   --ground: 10 16 30; /* page colour as RGB channels, for translucent overlays */
   --halo: 10 16 30; /* text halo over the 3D */
 }
 
 :root[data-theme="light"] {
-  --ground: 224 231 241;
-  --halo: 224 231 241;
-  --color-obsidian: #e0e7f1;
-  --color-carbon: #f2f5f9;
-  --color-graphite: #d5dde9;
-  --color-hairline: rgb(10 16 30 / 0.12);
-  --color-hairline-strong: rgb(10 16 30 / 0.24);
-  --color-titanium: #0a101e;
-  --color-titanium-dim: #2e3a50;
-  --color-steel: #4a5870;
-  --color-steel-deep: #5a6980;
-  --color-gold: #b18c36;
-  --color-gold-light: #c9a54a;
-  --color-gold-ink: #1e3f65;
-  --color-gold-bright: #1e3f65;
+  --grid: rgb(169 132 52 / 0.13);
+  --ground: 245 239 227;
+  --halo: 245 239 227;
+  --foil: linear-gradient(105deg, #cfa24c 0%, #f0d797 48%, #d6ad58 100%);
+  --color-obsidian: #f5efe3;
+  --color-carbon: #fdfaf4;
+  --color-graphite: #ebe2cf;
+  --color-hairline: rgb(169 132 52 / 0.28);
+  --color-hairline-strong: rgb(169 132 52 / 0.5);
+  --color-titanium: #0f1e36;
+  --color-titanium-dim: #34415a;
+  --color-steel: #586072;
+  --color-steel-deep: #6b7282;
+  --color-gold: #c39a44;
+  --color-gold-light: #dcb965;
+  --color-gold-ink: #80601c; /* small gold text: 5:1 or better on both grounds */
+  --color-gold-bright: #80601c;
   color-scheme: light;
 }
 
-/* The gold emblem's pale highlights vanish on platinum; deepen the brush in light mode. */
+:root[data-theme="light"][data-bright="white"] {
+  --ground: 255 255 255;
+  --halo: 255 255 255;
+  --color-obsidian: #ffffff;
+  --color-carbon: #ffffff;
+  --color-graphite: #f8f4ea;
+}
+
+/* The gold emblem's pale highlights vanish on a light page; deepen the brush there. */
 :root[data-theme="light"] .emblem {
-  filter: brightness(0.72) saturate(1.25) contrast(1.15);
+  filter: brightness(0.82) contrast(1.35) saturate(1.1);
+}
+
+/* Gold buttons carry a foil sheen: one flat gold reads as dark yellow. */
+:root {
+  --foil: linear-gradient(105deg, #cfa24c 0%, #f3dfa6 48%, #d6ad58 100%);
+}
+button.bg-gold,
+a.bg-gold {
+  background-image: var(--foil);
+  transition: filter 0.2s ease;
+}
+button.bg-gold:hover,
+a.bg-gold:hover {
+  filter: brightness(1.07);
 }
 
 /* Top and bottom bars: a firmer, slightly larger label so the chrome reads at a glance. */
@@ -74,12 +100,11 @@
    one surface instead of navy patches. Unlayered, so it wins over bg utilities on .island. */
 :root[data-theme="light"] .panel,
 :root[data-theme="light"] .island {
-  --halo: 255 255 255;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.94), rgb(247 249 252 / 0.96));
+  background: color-mix(in srgb, var(--color-carbon) 95%, transparent);
   border: 1px solid var(--color-hairline-strong);
   box-shadow:
-    0 1px 2px rgb(10 16 30 / 0.05),
-    0 10px 28px -16px rgb(10 16 30 / 0.28);
+    0 1px 2px rgb(90 66 20 / 0.06),
+    0 10px 28px -16px rgb(90 66 20 / 0.32);
   color: var(--color-titanium);
   /* Solid card behind the text already; the page halo would only blur it. */
   text-shadow: none;
@@ -113,7 +138,7 @@ body {
 }
 
 ::selection {
-  background: rgb(201 165 74 / 0.35);
+  background: rgb(221 185 98 / 0.35);
   color: #fff;
 }
 
@@ -140,9 +165,9 @@ body {
 .blueprint {
   background-color: rgb(var(--ground) / 0.55);
   background-image:
-    linear-gradient(90deg, transparent calc(70% - 0.5px), rgb(201 165 74 / 0.45) 70%, transparent calc(70% + 0.5px)),
-    linear-gradient(rgb(30 63 101 / 0.35) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(30 63 101 / 0.35) 1px, transparent 1px);
+    linear-gradient(90deg, transparent calc(70% - 0.5px), rgb(221 185 98 / 0.45) 70%, transparent calc(70% + 0.5px)),
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 100% 100%, 24px 24px, 24px 24px;
 }
 
@@ -188,7 +213,7 @@ details[open] > summary .disclose-toggle::after {
   border-radius: inherit;
   background: radial-gradient(
     340px circle at var(--spot-x, 50%) var(--spot-y, 0%),
-    rgb(201 165 74 / 0.13),
+    rgb(221 185 98 / 0.13),
     transparent 62%
   );
   opacity: 0;
@@ -210,7 +235,7 @@ details[open] > summary .disclose-toggle::after {
     from var(--beam-angle),
     transparent 0deg,
     transparent 300deg,
-    rgb(216 188 102 / 0.9) 345deg,
+    rgb(236 208 138 / 0.9) 345deg,
     transparent 360deg
   );
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -259,7 +284,7 @@ details[open] > summary .disclose-toggle::after {
   top: 0;
   height: 1px;
   width: 56px;
-  background: linear-gradient(90deg, var(--color-gold), rgb(201 165 74 / 0.2));
+  background: linear-gradient(90deg, var(--color-gold), rgb(221 185 98 / 0.2));
   transform-origin: 0 0;
 }
 
